@@ -1,0 +1,927 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>LC · Ресторан 829</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0d1117">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="icon-192.png" type="image/png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{--bg:#0d1117;--card:#1b2431;--card2:#232e3d;--txt:#e9eff6;--mut:#93a6bb;--acc:#4da3ff;--nav:#101722;font-family:-apple-system,'Segoe UI',Roboto,Arial,sans-serif;background:var(--bg);color:var(--txt);font-size:16px}
+body.light{--bg:#f2f5f9;--card:#ffffff;--card2:#e8eef5;--txt:#1a2433;--mut:#5c6b7e;--acc:#0a66d0;--nav:#ffffff}
+.top{padding:14px 16px 6px;font-weight:700;font-size:18px}
+main{padding:0 16px calc(96px)}
+.scr{display:none}
+.scr.active{display:block;animation:f .18s ease}
+@keyframes f{from{opacity:.4;transform:translateY(4px)}to{opacity:1;transform:none}}
+html.lite *{animation:none!important;box-shadow:none!important;text-shadow:none!important;filter:none!important;transition:none!important}
+h1{font-size:24px;margin:8px 0 2px}
+h2{font-size:20px;margin:10px 0 4px}
+.sub{color:var(--mut);font-size:13px;margin-bottom:12px}
+.card{background:var(--card);border-radius:14px;padding:12px;margin:8px 0;border:1px solid transparent}
+.sc.red{border-color:#ff6b6b}
+.row{display:flex;justify-content:space-between;gap:8px;align-items:baseline;flex-wrap:wrap}
+.mut{color:var(--mut);font-size:13px}
+.rate{font-weight:700}
+.tag{font-size:11px;background:var(--card2);border-radius:8px;padding:2px 8px;color:var(--mut)}
+.badges{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.badge{font-size:11px;padding:3px 8px;border-radius:8px;background:var(--card2);color:var(--mut)}
+.badge.ok{color:#6fe0a1}
+.badge.bad{color:#ff8a8a;background:rgba(255,90,90,.12)}
+.big{font-size:40px;font-weight:800}
+.green{color:#6fe0a1}.redc{color:#ff8a8a}.amber{color:#ffc666}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.tile{background:var(--card);border-radius:12px;padding:10px}
+.tile b{display:block;font-size:18px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+.chip{background:var(--card2);color:var(--txt);border:none;border-radius:20px;padding:8px 14px;font-size:14px}
+.chip.on{background:var(--acc);color:#fff}
+.btn{display:block;width:100%;background:var(--card2);color:var(--txt);border:none;border-radius:12px;padding:13px;font-size:15px;margin:10px 0;text-align:left}
+.btn.pri{background:var(--acc);color:#fff;text-align:center;font-weight:700}
+.mrow{display:flex;gap:10px;align-items:center;background:var(--card);border-radius:14px;padding:14px;margin:8px 0}
+.mrow .ic{font-size:22px}
+.mrow .tx{flex:1}
+.mrow b{display:block}
+.mrow .arr{color:var(--mut)}
+.nav{position:fixed;left:0;right:0;bottom:0;display:flex;background:var(--nav);border-top:1px solid rgba(128,150,180,.15);padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
+.nav button{flex:1;background:none;border:none;color:var(--mut);font-size:11px;padding:4px}
+.nav button.on{color:var(--acc)}
+.nav .fire{font-size:22px;transform:translateY(-10px);background:var(--acc);border-radius:50%;width:52px;height:52px;color:#fff;flex:0 0 52px;margin-top:-6px;box-shadow:0 4px 14px rgba(0,0,0,.4)}
+input,select{width:100%;background:var(--card2);border:1px solid rgba(128,150,180,.2);color:var(--txt);border-radius:10px;padding:11px;font-size:15px;margin:4px 0 10px}
+label{font-size:13px;color:var(--mut)}
+.back{background:none;border:none;color:var(--acc);font-size:16px;padding:10px 0}
+.search{width:100%;margin-bottom:6px}
+.qchip{min-width:52px;text-align:center}
+.fine{display:flex;gap:8px;align-items:center;background:var(--card2);border-radius:10px;padding:8px 10px;margin:6px 0}
+.fine span{white-space:nowrap;font-size:13px;color:var(--mut)}
+.fine input{margin:0}
+.task{display:flex;gap:10px;align-items:center}
+.circ{width:26px;height:26px;border-radius:50%;border:2px solid var(--acc);background:none;flex:0 0 26px}
+.task.done .circ{background:var(--acc)}
+.task.done b{text-decoration:line-through;color:var(--mut)}
+.tg{flex:1}.tg b{display:block}
+.x{background:none;border:none;color:var(--mut);font-size:18px}
+.circ2{display:flex;justify-content:space-between;align-items:center;background:var(--card);border-radius:14px;padding:14px;margin:8px 0}
+#toast{position:fixed;left:16px;right:16px;bottom:104px;background:var(--card2);border-radius:12px;padding:12px;display:none;z-index:9}
+.center{text-align:center}
+.note{font-size:12px;color:var(--mut);margin-top:14px}
+
+
+
+</style>
+</head>
+<body>
+<div class="top" id="topbar">Ресторан 829</div>
+<main>
+
+<section id="s-home" class="scr active">
+  <div class="center" style="margin-top:22vh">
+    <div class="big" id="clock">--:--:--</div>
+    <div class="mut" id="datestr">—</div>
+    <h1 id="greet">Привет</h1>
+    <div class="mut" id="restline">Ресторан 829</div>
+  </div>
+</section>
+
+<section id="s-dash" class="scr">
+  <h1>Дашборд</h1>
+  <p class="sub">данные из последнего загруженного отчёта</p>
+  <div id="dashEmpty" class="card" hidden><b>Отчёты не загружены</b><p class="mut">Загрузи P&amp;L и LC в Меню</p></div>
+  <div id="dashData"></div>
+  <div class="card">
+    <h2>Месяц и год</h2>
+    <div class="row">
+      <button class="chip qchip" data-act="mprev">‹</button>
+      <b id="mlabel">Ноябрь 2026</b>
+      <button class="chip qchip" data-act="mnext">›</button>
+    </div>
+    <div id="monthData"></div>
+  </div>
+  <div class="card">
+    <h2>Кварталы</h2>
+    <div class="chips">
+      <button class="chip qchip" data-act="q" data-q="Q1">Q1</button>
+      <button class="chip qchip" data-act="q" data-q="Q2">Q2</button>
+      <button class="chip qchip" data-act="q" data-q="Q3">Q3</button>
+      <button class="chip qchip" data-act="q" data-q="Q4">Q4</button>
+    </div>
+    <p class="mut" id="qDetail">Нажми на квартал — покажу месяцы и средневзвешенный LC.</p>
+  </div>
+</section>
+
+<section id="s-tasks" class="scr">
+  <h1>Задачи</h1>
+  <p class="sub">нажми на кружок — выполнено · свайп влево или ✕ — удалить</p>
+  <div id="taskList"></div>
+  <button class="btn" data-act="newtask">+ Новая задача</button>
+</section>
+
+<section id="s-staff" class="scr">
+  <h1>Штат</h1>
+  <p class="sub">сотрудники, ставки и допуски · тап по карточке — редактировать</p>
+  <input class="search" id="staffSearch" placeholder="Поиск по имени">
+  <div class="chips">
+    <button class="chip on" id="cntAll" data-act="f-all">Все · 27</button>
+    <button class="chip" id="cntExp" data-act="f-exp">Просрочено · 0</button>
+  </div>
+  <div id="staffList">
+<article class="card sc" data-act="staff-edit" data-id="Бур0309621"><div class="row"><b>Афанасьев Максим Николаевич</b><span class="mut">Член бригады</span></div><div class="row"><span class="rate">260 ₽/ч</span></div><div class="row mut">ООО «БУРГЕР РУС» · № Бур0309621</div><div class="row mut">принят 23.04.2026 · др 17.04.2007 · Россия</div><div class="row mut">Пройдены: мед 18.03.2026 · флюра 12.03.2026 · гигтест 20.08.2026</div><div class="badges"><span class="badge ok">Медкомиссия до 18.03.2027</span><span class="badge ok">Флюорография до 12.03.2027</span><span class="badge ok">Санминимум до 20.08.2028</span></div></article>
+<article class="card sc" data-act="staff-edit" data-id="Бур0206210"><div class="row"><b>Бархатная Кристина Алексеевна</b><span class="mut">Заместитель директора</span></div><div class="row"><span class="rate">71 000 ₽/мес</span><span class="tag">оклад</span></div><div class="row mut">ООО «БУРГЕР РУС» · № Бур0206210</div><div class="row mut">принят 07.10.2025 · др 20.05.2004 · Россия</div><div class="row mut">Пройдены: мед 09.06.2026 · флюра 09.06.2026 · гигтест 10.06.2026</div><div class="badges"><span class="badge ok">Медкомиссия до 09.06.2027</span><span class="badge ok">Флюорография до 09.06.2027</span><span class="badge ok">Санминимум до 10.06.2028</span></div></article>
+<article class="card sc" data-act="staff-edit" data-id="Бур0294126"><div class="row"><b>Бархатная Татьяна Николаевна</b><span class="mut">Уборка · ночь</span></div><div class="row"><span class="rate">290 ₽/ч</span></div><div class="row mut">ООО «ПРАВИЛЬНОЕ РЕШЕНИЕ» · № Бур0294126</div><div class="row mut">принят 22.09.2025 · др 12.03.1982 · РФ</div><div class="badges"><span class="badge na">Медкомиссия до —</span><span class="badge na">Флюорография до —</span><span class="badge na">Санминимум до —</span></div></article>
+<article class="card sc" data-act="staff-edit" data-id="Бур0320152"><div class="row"><b>Вагхела Прияншу Харишчандрасинх</b><span class="mut">Повар</span></div><div class="row"><span class="rate">260 ₽/ч</span></div><div class="row mut">ООО «Быстрый старт» · № Бур0320152</div><div class="row mut">принят 10.07.2026 · др 24.09.2006 · Индия</div><div class="row mut">Пройдены: мед 18.08.2026 · флюра 18.08.2026 · гигтест 18.08.2026</div><div class="badges"><span class="badge ok">Медкомиссия до 18.08.2027</span><span class="badge ok">Флюорография до 18.08.2027</span><span class="badge ok">Санминимум до 18.08.2028</span></div></article>
+<article class="card sc" data-act="staff-edit" data-id="Бур0327022"><div class="row"><b>Вторая Полина Ивановна</b><span class="mut">Кассир</span></div><div class="row"><span class="rate">270 ₽/ч</span></div><div class="row mut">ООО «Быстрый старт» · № Бур0327022</div><div class="row mut">принят 29.09.2026 · др 13.11.2006 · РФ</div><div class="row mut">Пройдены: мед 29.09.2026 · флюра 28.09.2026 · гигтест 28.09.2026</div><div class="badges"><span class="badge ok">Медкомиссия до 29.09.2027</span><span class="badge ok">Флюорография до 28.09.2027</span><span class="badge ok">Санминимум до 28.09.2028</span></div></article>
+<article class="card sc" data-act="staff-edit" data-id="Бур0263863"><div class="row"><b>Детков Дмитрий Николаевич</b><span class="mut">Доставка</span></div><div class="row"><span class="rate">1 ₽/ч</span></div><div class="row mut">ООО «ПРОФИЛЬ ГРУПП» · № Бур0263863</div><div class="row mut">принят 20.04.2026 · др 23.10.1982 · РФ</div><div class="badges"><span class="badge na">Медкомиссия до —</span><span class="badge na">Флюорография до —</span><span class="badge na">Санминимум до —</span></div></article>
+<article class="card sc" data-act="staff-edit" data-id="Бур0301772"><div class="row"><b>Джуманова Муазама Холдоровна</b><span class="mut">Повар</span></div><div class="row"><span class="rate">260 ₽/ч</span></div><div class="row mut">ООО «БРУТ» · № Бур0301772</div><div class="row mut">принят 07.12.2025 · др 16.04.1989 · РФ</div><div class="badges"><span class="badge na">Медкомиссия до —</span><span class="badge na">Флюорография до —</span><span class="badge na">Санминимум до —</span></div></article>
+<article class="card sc" data-act="staff-edit" data-id="Бур0312384"><div class="row"><b>Ермолина Светлана Руслановна</b><span class="mut">Уборка · ночь</span></div><div class="row"><span class="rate">290 ₽/ч</span></div><div class="row mut">ООО «ПРАВИЛЬНОЕ РЕШЕНИЕ» · № Бур0312384</div><div class="row mut">принят 19.04.2026 · др 23.11.2007 · РФ</div><div class="badges"><span class="badge na">Медкомиссия до —</span><span class="badge na">Флюорография до —</span><span class="badge na">Санминимум до —</span></div></article>
+<article class="card sc" data-act="staff-edit" data-id="Бур0325406"><div class="row"><b>Коваленко Сергей Дмитриевич</b><span class="mut">Член бригады</span></div><div class="row"><span class="rate">260 ₽/ч</span></div><div class="row mut">ООО «БУРГЕР РУС» · № Бур0325406</div><div class="row mut">принят 11.09.2026 · др 31.10.1994 · Россия</div><div class="row mut">Пройдены: мед 09.02.2026 · флюра 02.02.2026 · гигтест 09.02.2026</div><div class="badges"><span class="badge ok">Медкомиссия до 09.02.2027</span><span class="badge ok">Флюорография до 02.02.2027</span><span class="badge ok">Санминимум до 09.02.2028</span></div></article>
+<article class="card sc" data-act="staff-edit" data-id="Бур0325206"><div class="row"><b>Коротина Карина Юрьевна</b><span class="mut">Повар</span></div><div class="row"><span class="rate">250 ₽/ч</span></div><div class="row mut">ООО «Быстрый старт» · № Бур0325206</div><div class="row mut">принят 09.09.2026 · др 12.04.2007 · РФ</div><div class="badges"><span class="badge na">Медкомиссия до —</span><span class="badge na">Флюорография до —</span><span class="badge na">Санминимум до —</span></div></article>
+<article class="card sc" data-act="staff-edit" data-id="Бур0159674"><div class="row"><b>Крисько Сергей Иванович</b><span class="mut">Доставка</span></div><div class="row"><span class="rate">1 ₽/ч</span></div><div class="row mut">ООО «СмартТех 24» · № Бур0159674</div><div class="row mut">принят 27.12.2021 · др 06.10.1961 · РФ</div><div class="badges"><span class="badge na">Медкомиссия до —</span><span class="badge na">Флюорография до —</span><span class="badge na">Санминимум до —</span></div></article>
+<article class="card sc" data-act="staff-edit" data-id="Бур0303212"><div class="row"><b>Львова Анастасия Александровна</b><span class="mut">Кассир</span></div><div class="row"><span class="rate">270 ₽/ч</span></div><div class="row mut">ООО «ЛЮМИНАР» · № Бур0303212</div><div class="row mut">принят 15.11.2026 · др 29.06.2000 · РФ</div><div class="row mut">Пройдены: мед 27.02.2026 · флюра 27.02.2026 · гигтест 13.02.2026</div><div class="badges"><span class="badge ok">Медкомиссия до 27.02.2027</span><span class="badge ok">Флюорография до 27.02.2027</span><span class="badge ok">Санминимум до 13.02.2028</span></div></article>
+<article class="card sc" data-act="staff-edit" data-id="Бур0248335"><div class="row"><b>Малиети Самригол</b><span class="mut">Кассир (универсал)</span></div><div class="row"><span class="rate">270 ₽/ч</span></div><div class="row mut">ООО «Мануфактура» · № Бур0248335</div><div class="row mut">принят 24.04.2024 · др 07.02.1996 · Индонезия</div><div class="row mut">Пройдены: мед 06.03.2026 · флюра 06.03.2026 · гигтест 12.03.2026</div><div class="badges"><span class="badge ok">Медкомиссия до 06.03.2027</span><span class="badge ok">Флюорография до 06.03.2027</span><span class="badge ok">Санминимум до 12.03.2028</span></div></article>
+<article class="card sc" data-act="staff-edit" data-id="Бур0318525"><div class="row"><b>Матьякубова Нигара</b><span class="mut">Кассир</span></div><div class="row"><span class="rate">270 ₽/ч</span></div><div class="row mut">ООО «Быстрый старт» · № Бур0318525</div><div class="row mut">принят 26.06.2026 · др 16.03.1995 · Туркменистан</div><div class="badges"><span class="badge na">Медкомиссия до —</span><span class="badge na">Флюорография до —</span><span class="badge na">Санминимум до —</span></div></article>
+<article class="card sc" data-act="staff-edit" data-id="Бур0214246"><div class="row"><b>Овчинников Фёдор Николаевич</b><span class="mut">Член бригады</span></div><div class="row"><span class="rate">270 ₽/ч</span></div><div class="row mut">ООО «БУРГЕР РУС» · № Бур0214246</div><div class="row mut">принят 18.03.2025 · др 17.05.2002 · Россия</div><div class="row mut">Пройдены: мед 18.12.2025 · флюра 18.12.2025 · гигтест 23.03.2026</div><div class="badges"><span class="badge ok">Медкомиссия до 18.12.2026</span><span class="badge ok">Флюорография до 18.12.2026</span><span class="badge ok">Санминимум до 23.03.2028</span></div></article>
+<article class="card sc" data-act="staff-edit" data-id="Бур0131869"><div class="row"><b>Олефиренко Валентин Евгеньевич</b><span class="mut">Менеджер смены</span></div><div class="row"><span class="rate">64 000 ₽/мес</span><span class="tag">оклад</span></div><div class="row mut">ООО «БУРГЕР РУС» · № Бур0131869</div><div class="row mut">принят 23.11.2021 · др 24.09.1993 · Россия</div><div class="row mut">Пройдены: мед 07.07.2026 · флюра 07.07.2026 · гигтест 19.02.2025</div><div class="badges"><span class="badge ok">Медкомиссия до 07.07.2027</span><span class="badge ok">Флюорография до 07.07.2027</span><span class="badge ok">Санминимум до 19.02.2027</span></div></article>
+<article class="card sc" data-act="staff-edit" data-id="Бур0325343"><div class="row"><b>Пармар Кавьябен Джагдишбхаи</b><span class="mut">Повар</span></div><div class="row"><span class="rate">260 ₽/ч</span></div><div class="row mut">ООО «Быстрый старт» · № Бур0325343</div><div class="row mut">принят 10.09.2026 · др 26.08.2005 · Индия</div><div class="row mut">Пройдены: мед 14.09.2026 · флюра 14.09.2026 · гигтест 01.10.2026</div><div class="badges"><span class="badge ok">Медкомиссия до 14.09.2027</span><span class="badge ok">Флюорография до 14.09.2027</span><span class="badge ok">Санминимум до 01.10.2028</span></div></article>
+<article class="card sc" data-act="staff-edit" data-id="Бур0330321"><div class="row"><b>Позднякова Софья Олеговна</b><span class="mut">Член бригады</span></div><div class="row"><span class="rate">250 ₽/ч</span></div><div class="row mut">ООО «БУРГЕР РУС» · № Бур0330321</div><div class="row mut">принят 29.10.2026 · др 20.09.2008 · Россия</div><div class="badges"><span class="badge na">Медкомиссия до —</span><span class="badge na">Флюорография до —</span><span class="badge na">Санминимум до —</span></div></article>
+<article class="card sc" data-act="staff-edit" data-id="Бур0073966"><div class="row"><b>Поповцев Андрей Олегович</b><span class="mut">Директор ресторана</span></div><div class="row"><span class="rate">87 000 ₽/мес</span><span class="tag">оклад</span></div><div class="row mut">ООО «БУРГЕР РУС» · № Бур0073966</div><div class="row mut">принят 27.01.2022 · др 02.11.1991 · Россия</div><div class="row mut">Пройдены: мед 04.02.2026 · флюра 04.02.2026 · гигтест 10.06.2026</div><div class="badges"><span class="badge ok">Медкомиссия до 04.02.2027</span><span class="badge ok">Флюорография до 04.02.2027</span><span class="badge ok">Санминимум до 10.06.2028</span></div></article>
+<article class="card sc" data-act="staff-edit" data-id="Бур0325073"><div class="row"><b>Поташева Диана Витальевна</b><span class="mut">Кассир</span></div><div class="row"><span class="rate">260 ₽/ч</span></div><div class="row mut">ООО «Быстрый старт» · № Бур0325073</div><div class="row mut">принят 08.09.2026 · др 08.06.2008 · РФ</div><div class="row mut">Пройдены: мед 18.09.2026 · флюра 18.09.2026 · гигтест 22.09.2026</div><div class="badges"><span class="badge ok">Медкомиссия до 18.09.2027</span><span class="badge ok">Флюорография до 18.09.2027</span><span class="badge ok">Санминимум до 22.09.2028</span></div></article>
+<article class="card sc" data-act="staff-edit" data-id="Бур0289030"><div class="row"><b>Садживан Амал</b><span class="mut">Уборка · ночь</span></div><div class="row"><span class="rate">290 ₽/ч</span></div><div class="row mut">ООО «ПРАВИЛЬНОЕ РЕШЕНИЕ» · № Бур0289030</div><div class="row mut">принят 15.07.2025 · др 16.09.2002 · Индия</div><div class="badges"><span class="badge na">Медкомиссия до —</span><span class="badge na">Флюорография до —</span><span class="badge na">Санминимум до —</span></div></article>
+<article class="card sc" data-act="staff-edit" data-id="Бур0283783"><div class="row"><b>Сирегар Раджес</b><span class="mut">Повар</span></div><div class="row"><span class="rate">270 ₽/ч</span></div><div class="row mut">ООО «ТИМВОРК» · № Бур0283783</div><div class="row mut">принят 16.06.2026 · др 15.03.2005 · Индонезия</div><div class="row mut">Пройдены: мед 05.06.2026 · флюра 05.06.2026 · гигтест 05.10.2025</div><div class="badges"><span class="badge ok">Медкомиссия до 05.06.2027</span><span class="badge ok">Флюорография до 05.06.2027</span><span class="badge ok">Санминимум до 05.10.2027</span></div></article>
+<article class="card sc" data-act="staff-edit" data-id="Бур0243015"><div class="row"><b>Хропов Михаил Сергеевич</b><span class="mut">Повар</span></div><div class="row"><span class="rate">260 ₽/ч</span></div><div class="row mut">ООО «Быстрый старт» · № Бур0243015</div><div class="row mut">принят 12.03.2026 · др 13.12.2005 · РФ</div><div class="badges"><span class="badge na">Медкомиссия до —</span><span class="badge na">Флюорография до —</span><span class="badge na">Санминимум до —</span></div></article>
+<article class="card sc" data-act="staff-edit" data-id="Бур0328517"><div class="row"><b>Худайбергенова Муниса</b><span class="mut">Кассир</span></div><div class="row"><span class="rate">250 ₽/ч</span></div><div class="row mut">ООО «Быстрый старт» · № Бур0328517</div><div class="row mut">принят 13.10.2026 · др 31.03.2001 · Туркменистан</div><div class="row mut">Пройдены: мед 05.11.2026 · флюра 20.01.2026 · гигтест 10.11.2026</div><div class="badges"><span class="badge ok">Медкомиссия до 05.11.2027</span><span class="badge ok">Флюорография до 20.01.2027</span><span class="badge ok">Санминимум до 10.11.2028</span></div></article>
+<article class="card sc" data-act="staff-edit" data-id="Бур0144140"><div class="row"><b>Царёва Анна Александровна</b><span class="mut">Менеджер смены</span></div><div class="row"><span class="rate">61 000 ₽/мес</span><span class="tag">оклад</span></div><div class="row mut">ООО «БУРГЕР РУС» · № Бур0144140</div><div class="row mut">принят 11.07.2025 · др 30.04.2002 · Россия</div><div class="row mut">Пройдены: мед 18.12.2025 · флюра 18.12.2025 · гигтест 23.03.2026</div><div class="badges"><span class="badge ok">Медкомиссия до 18.12.2026</span><span class="badge ok">Флюорография до 18.12.2026</span><span class="badge ok">Санминимум до 23.03.2028</span></div></article>
+<article class="card sc" data-act="staff-edit" data-id="Бур0279412"><div class="row"><b>Шохова Евгения Анатольевна</b><span class="mut">Член бригады</span></div><div class="row"><span class="rate">270 ₽/ч</span></div><div class="row mut">ООО «БУРГЕР РУС» · № Бур0279412</div><div class="row mut">принят 04.04.2025 · др 31.05.2004 · Россия</div><div class="row mut">Пройдены: мед 07.04.2026 · флюра 17.02.2026 · гигтест 04.05.2025</div><div class="badges"><span class="badge ok">Медкомиссия до 07.04.2027</span><span class="badge ok">Флюорография до 17.02.2027</span><span class="badge ok">Санминимум до 04.05.2027</span></div></article>
+<article class="card sc" data-act="staff-edit" data-id="Бур0322476"><div class="row"><b>Юлдошева Нигора Тошматовна</b><span class="mut">Повар</span></div><div class="row"><span class="rate">260 ₽/ч</span></div><div class="row mut">ООО «Быстрый старт» · № Бур0322476</div><div class="row mut">принят 04.08.2026 · др 13.02.1985 · Таджикистан</div><div class="badges"><span class="badge na">Медкомиссия до —</span><span class="badge na">Флюорография до —</span><span class="badge na">Санминимум до —</span></div></article>
+</div>
+<button class="btn" data-act="staff-add">+ Добавить сотрудника</button>
+</section>
+
+<section id="s-menu" class="scr">
+  <h1>Меню</h1>
+  <p class="sub">действия и настройки · <span id="verBadge">сборка v9.5 · 02.12</span></p>
+  <div class="mrow" data-act="nav" data-to="s-reports"><span class="ic">📊</span><span class="tx"><b>Загрузить отчёты</b><span class="mut">P&amp;L и LC · последняя: 27.11</span></span><span class="arr">›</span></div>
+  <div class="mrow" data-act="nav" data-to="s-payroll"><span class="ic">🧮</span><span class="tx"><b>Расчёт зарплаты</b><span class="mut">выбери сотрудника · часы × ставка − штрафы</span></span><span class="arr">›</span></div>
+  <div class="mrow" data-act="nav" data-to="s-tips"><span class="ic">🤖</span><span class="tx"><b>Подсказки</b><span class="mut" id="tipsCount">советы по твоим цифрам · 5 подсказок</span></span><span class="arr">›</span></div>
+
+  <div class="mrow" data-act="nav" data-to="s-settings"><span class="ic">⚙️</span><span class="tx"><b>Настройки</b><span class="mut">имя, ресторан, тема, уведомления</span></span><span class="arr">›</span></div>
+  <div style="background:var(--card,rgba(255,255,255,.05));border:1px solid rgba(255,255,255,.08);border-radius:14px;padding:14px 16px;margin:10px 0"><div style="font-weight:700;margin-bottom:8px">Синхронизация · Firebase</div><div style="display:flex;gap:10px;align-items:center;margin-bottom:10px"><span id="fbDot" style="width:12px;height:12px;border-radius:50%;background:#8a8a8a;display:inline-block;flex:0 0 auto"></span><div><div id="fbState" style="font-weight:600;font-size:14px">проверяем связь</div><div style="font-size:12px;color:var(--mut,#9a9a9a)">lc829-default-rtdb · europe-west1</div></div></div><div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px"><button id="fbPull" style="background:#232326;color:#fff;border:1px solid rgba(255,255,255,.12);border-radius:20px;padding:9px 16px;font-size:14px;cursor:pointer">Загрузить из облака</button><button id="fbPush" style="background:#232326;color:#fff;border:1px solid rgba(255,255,255,.12);border-radius:20px;padding:9px 16px;font-size:14px;cursor:pointer">Отправить в облако</button></div><div style="font-size:12px;color:var(--mut,#9a9a9a);line-height:1.5">синхронизация через Firebase RTDB по REST: /829/pl — весь P&amp;L, /829/lc — LC-отчёт, /829/staff — штат. Отчёты подтягиваются при открытии; штат отправляется в облако сам при каждом изменении — на другом телефоне его заберёт «Загрузить из облака»; если базы нет — работает встроенная версия</div></div>
+<p class="note">В настоящем приложении штат, часы и штрафы уйдут в листы Staff и Payroll твоей Google Таблицы.</p>
+</section>
+
+<section id="s-reports" class="scr">
+  <button class="back" data-act="nav" data-to="s-menu">‹ Меню</button>
+  <h1>Загрузить отчёты</h1>
+  <p class="sub">P&amp;L — месячный отчёт · LC — прогноз на текущий месяц</p>
+  <div class="mrow" data-act="nav" data-to="s-upload-pl"><span class="ic">📄</span><span class="tx"><b>Загрузить P&amp;L</b><span class="mut" id="plLast">Excel-файл месячного отчёта · последняя: 25.11</span></span><span class="arr">›</span></div>
+  <div class="mrow" data-act="nav" data-to="s-upload-lc"><span class="ic">📄</span><span class="tx"><b>Загрузить LC</b><span class="mut" id="lcLast">прогноз на текущий месяц · последняя: 27.11</span></span><span class="arr">›</span></div>
+  <div class="card center"><p>Отчёты появятся в Дашборде сразу после загрузки.</p></div>
+
+</section>
+<section id="s-upload-pl" class="scr">
+  <button class="back" data-act="nav" data-to="s-reports">‹ Отчёты</button>
+  <h1>Загрузить P&amp;L</h1>
+  <p class="sub">годовой отчёт · заполнит все месяцы: <b id="plMonth">2026</b></p>
+  <button class="btn" data-act="pl-load">Выбрать файл отчёта</button>
+  <p class="mut" id="plStatus" style="margin-top:8px"></p>
+  <div class="card"><p class="mut">Годовой P&amp;L (.xlsx): заполнит все 12 месяцев 2026 — факт и бюджет по выручке, себестоимости, зарплате — плюс итог года со сверкой сумм. LC% прошлых месяцев посчитается из зарплаты и выручки. Файл никуда не отправляется.</p></div>
+</section>
+
+<section id="s-upload-lc" class="scr">
+  <button class="back" data-act="nav" data-to="s-reports">‹ Отчёты</button>
+  <h1>Загрузить LC</h1>
+  <p class="sub">прогноз месяца из файла LC: <b id="lcMonth">Ноябрь 2026</b></p>
+  <button class="btn" data-act="lc-load">Выбрать файл прогноза</button>
+  <p class="mut" id="lcStatus" style="margin-top:8px"></p>
+  <div class="card"><p class="mut">Беру лист «Рестораны», строку 829: LC total, план и бюджет, ITPH, ЧЧ ЧБР и НУ, компоненты ФОТ. Месяц читаю из самого файла — попадёт в свой месяц, даже если на дашборде открыт другой. Файл никуда не отправляется.</p></div>
+</section>
+
+<section id="s-payroll" class="scr">
+  <button class="back" data-act="nav" data-to="s-menu">‹ Меню</button>
+  <h1>Расчёт зарплаты</h1>
+  <p class="sub">найди сотрудника поиском · суммы пересчитываются сами</p>
+  <input class="search" id="paySearch" placeholder="Поиск по имени">
+  <div class="chips" id="chipRow"><button class="chip" data-act="sel" data-id="Бур0309621">Максим А.</button>
+<button class="chip" data-act="sel" data-id="Бур0294126">Татьяна Б.</button>
+<button class="chip" data-act="sel" data-id="Бур0320152">Прияншу В.</button>
+<button class="chip" data-act="sel" data-id="Бур0327022">Полина В.</button>
+<button class="chip" data-act="sel" data-id="Бур0263863">Дмитрий Д.</button>
+<button class="chip" data-act="sel" data-id="Бур0301772">Муазама Д.</button>
+<button class="chip" data-act="sel" data-id="Бур0312384">Светлана Е.</button>
+<button class="chip" data-act="sel" data-id="Бур0325406">Сергей К.</button>
+<button class="chip" data-act="sel" data-id="Бур0325206">Карина К.</button>
+<button class="chip" data-act="sel" data-id="Бур0159674">Сергей К.</button>
+<button class="chip" data-act="sel" data-id="Бур0303212">Анастасия Л.</button>
+<button class="chip" data-act="sel" data-id="Бур0248335">Самригол М.</button>
+<button class="chip" data-act="sel" data-id="Бур0318525">Нигара М.</button>
+<button class="chip" data-act="sel" data-id="Бур0214246">Фёдор О.</button>
+<button class="chip" data-act="sel" data-id="Бур0325343">Кавьябен П.</button>
+<button class="chip" data-act="sel" data-id="Бур0330321">Софья П.</button>
+<button class="chip" data-act="sel" data-id="Бур0325073">Диана П.</button>
+<button class="chip" data-act="sel" data-id="Бур0289030">Амал С.</button>
+<button class="chip" data-act="sel" data-id="Бур0283783">Раджес С.</button>
+<button class="chip" data-act="sel" data-id="Бур0243015">Михаил Х.</button>
+<button class="chip" data-act="sel" data-id="Бур0328517">Муниса Х.</button>
+<button class="chip" data-act="sel" data-id="Бур0279412">Евгения Ш.</button>
+<button class="chip" data-act="sel" data-id="Бур0322476">Нигора Ю.</button>
+  </div>
+  <div id="payCard" hidden>
+    <div class="card">
+      <b id="pName">—</b>
+      <p class="mut" id="pRole">—</p>
+      <label>Часы 1–15</label><input id="h1" inputmode="decimal" placeholder="0">
+      <div class="row"><span class="mut">Сумма 1–15</span><b id="sum1">—</b></div>
+      <label>Часы 16–конец</label><input id="h2" inputmode="decimal" placeholder="0">
+      <div class="row"><span class="mut">Сумма 16–конец</span><b id="sum2">—</b></div>
+    </div>
+    <div class="card">
+      <p class="mut">Штрафы · только сумма</p>
+      <div id="fines"></div>
+      <button class="btn" data-act="addfine">+ добавить</button>
+      <div class="row"><span>Начислено</span><b id="accrued">—</b></div>
+      <div class="row"><span>Штрафы</span><b id="finesSum">0 ₽</b></div>
+      <div class="row"><span>Итого к выплате</span><b id="total" class="green">—</b></div>
+      <button class="btn" data-act="resethours">Сбросить часы</button>
+    </div>
+  </div>
+  <div id="payEmpty" class="card center"><p>Выбери сотрудника — карточка расчёта появится здесь</p></div>
+</section>
+
+<section id="s-tips" class="scr">
+  <button class="back" data-act="nav" data-to="s-menu">‹ Меню</button>
+  <h1>🤖 Подсказки</h1>
+  <p class="sub">советы из твоих цифр · обновляются сами</p>
+  <div id="tipsLive">
+    <div class="card"><b>🌙 ЧЧ НУ в перерасходе +31</b><p class="mut">Проверь ночные смены: кто перерабатывает, можно ли сдвинуть работы в день.</p></div>
+    <div class="card"><b>✅ ФОТ АУП и ЧБР в экономии</b><p class="mut">График и ставки в плюс — не дай перерасходу НУ съесть экономию.</p></div>
+    <div class="card"><b>📈 Премии и Ком-ции по +0,2%</b><p class="mut">Если повторится в следующем месяце — пересмотри план.</p></div>
+    <div class="card"><b>⏳ У Овчинникова и Царёвой мед и флюра истекают 18.12.2026</b><p class="mut">Запланируй переосвидетельствование заранее — не в последний день.</p></div><div class="card"><b>👥 У 11 человек не заполнены допуски</b><p class="mut">Внеси даты медкомиссии, флюорографии и санминимума в Штате — плашки, фильтр и подсказки обновятся сами.</p></div>
+  </div>
+  <p class="mut" id="tipsEmpty" hidden>Отчёты не загружены — живые подсказки появятся после загрузки P&amp;L и LC.</p>
+  <h2>Справка</h2>
+  <div class="card"><b>ITPH</b><p class="mut">выручка за час производства</p></div>
+  <div class="card"><b>LC</b><p class="mut">доля затрат на персонал от выручки</p></div>
+  <div class="card"><b>ЧЧ</b><p class="mut">человеко-часы</p></div>
+  <div class="card"><b>LC-отчёт</b><p class="mut">лист «Рестораны», строка твоего ресторана</p></div>
+</section>
+
+<section id="s-settings" class="scr">
+  <button class="back" data-act="nav" data-to="s-menu">‹ Меню</button>
+  <h1>Настройки</h1>
+  <p class="sub">всё вводится один раз · сборка v9.5</p>
+  <label>Имя менеджера</label><input id="s-name">
+  <label>Название ресторана</label><input id="s-rest">
+  <div class="circ2" data-act="theme"><span><b>🌓 Тема</b><br><span class="mut" id="themeLbl">тёмная · нажми, чтобы переключить</span></span></div>
+  <div class="circ2" data-act="notif"><span><b>🔔 Уведомления</b><br><span class="mut" id="notifLbl">включены · напоминания о задачах</span></span></div>
+  <div class="circ2" data-act="lite"><span><b>⚡ Лайт-режим</b><br><span class="mut" id="liteLbl">авто · экономит батарею на слабых телефонах</span></span></div>
+  <div class="circ2"><span><b>📊 Google Таблица</b><br><span class="mut">подключена ✓</span></span></div>
+  <div class="circ2" data-act="clear"><span><b>🗑 Очистить данные отчётов</b><br><span class="mut">удалить загруженные цифры</span></span><span class="arr">›</span></div>
+  <p class="note">В настоящем приложении штат, часы и штрафы уйдут в листы Staff и Payroll твоей Google Таблицы.</p>
+</section>
+
+<section id="s-newtask" class="scr">
+  <button class="back" data-act="nav" data-to="s-tasks">‹ Задачи</button>
+  <h1>Новая задача</h1>
+  <label>Текст задачи</label><input id="nt-text">
+  <label>Срок</label><input id="nt-date" type="date">
+  <div class="circ2"><span><b>🔔 Напомнить в это время</b><br><span class="mut">выбери время</span></span></div>
+  <input id="nt-time" type="time">
+  <button class="btn pri" data-act="savetask">Добавить задачу</button>
+  <button class="btn" data-act="nav" data-to="s-tasks">Отмена</button>
+</section>
+
+<section id="s-employee" class="scr">
+  <button class="back" data-act="nav" data-to="s-staff">‹ Штат</button>
+  <h1 id="empTitle">Сотрудник</h1>
+  <label>Имя</label><input id="e-fio">
+  <label>Должность</label><input id="e-role">
+  <label>Ставка, ₽/ч</label><input id="e-rate" inputmode="numeric">
+  <label>Медкомиссия до</label><input id="e-med" type="date">
+  <label>Флюорография до</label><input id="e-flu" type="date">
+  <label>Санминимум до</label><input id="e-san" type="date">
+  <button class="btn pri" data-act="empsave">Сохранить</button>
+  <button class="btn" data-act="nav" data-to="s-staff">Отмена</button>
+  <button class="btn" data-act="empdel" style="color:#ff8a8a">Удалить сотрудника</button>
+</section>
+
+</main>
+
+<nav class="nav">
+  <button data-act="nav" data-to="s-dash" class="on">📊<br>Дашборд</button>
+  <button data-act="nav" data-to="s-tasks">✅<br>Задачи</button>
+  <button class="fire" data-act="nav" data-to="s-home">🔥</button>
+  <button data-act="nav" data-to="s-staff">👥<br>Штат</button>
+  <button data-act="nav" data-to="s-menu">☰<br>Меню</button>
+</nav>
+<div id="toast"></div>
+
+<div id="jsfail" style="position:fixed;left:12px;right:12px;bottom:76px;z-index:99;background:#b3261e;color:#fff;padding:10px 14px;border-radius:12px;font-size:13px;">Скрипт не запустился — открыта старая копия файла</div>
+<script>
+window.LC829_BOOT_ERRS=[];window.addEventListener('error',function(e){try{LC829_BOOT_ERRS.push(String(e.message||e))}catch(_){}});
+'use strict';
+var DATA_V=5;
+var DEF_STAFF=[{"id":"Бур0309621","fio":"Афанасьев Максим Николаевич","role":"Член бригады","rate":260,"sal":null,"med":"18.03.2027","flu":"12.03.2027","san":"20.08.2028","legal":"ООО «БУРГЕР РУС»","hired":"23.04.2026","dob":"17.04.2007","cit":"Россия","pmed":"18.03.2026","pflu":"12.03.2026","psan":"20.08.2026"},{"id":"Бур0206210","fio":"Бархатная Кристина Алексеевна","role":"Заместитель директора","rate":null,"sal":71000,"med":"09.06.2027","flu":"09.06.2027","san":"10.06.2028","legal":"ООО «БУРГЕР РУС»","hired":"07.10.2025","dob":"20.05.2004","cit":"Россия","pmed":"09.06.2026","pflu":"09.06.2026","psan":"10.06.2026"},{"id":"Бур0294126","fio":"Бархатная Татьяна Николаевна","role":"Уборка · ночь","rate":290,"sal":null,"med":"","flu":"","san":"","legal":"ООО «ПРАВИЛЬНОЕ РЕШЕНИЕ»","hired":"22.09.2025","dob":"12.03.1982","cit":"РФ","pmed":"","pflu":"","psan":""},{"id":"Бур0320152","fio":"Вагхела Прияншу Харишчандрасинх","role":"Повар","rate":260,"sal":null,"med":"18.08.2027","flu":"18.08.2027","san":"18.08.2028","legal":"ООО «Быстрый старт»","hired":"10.07.2026","dob":"24.09.2006","cit":"Индия","pmed":"18.08.2026","pflu":"18.08.2026","psan":"18.08.2026"},{"id":"Бур0327022","fio":"Вторая Полина Ивановна","role":"Кассир","rate":270,"sal":null,"med":"29.09.2027","flu":"28.09.2027","san":"28.09.2028","legal":"ООО «Быстрый старт»","hired":"29.09.2026","dob":"13.11.2006","cit":"РФ","pmed":"29.09.2026","pflu":"28.09.2026","psan":"28.09.2026"},{"id":"Бур0263863","fio":"Детков Дмитрий Николаевич","role":"Доставка","rate":1,"sal":null,"med":"","flu":"","san":"","legal":"ООО «ПРОФИЛЬ ГРУПП»","hired":"20.04.2026","dob":"23.10.1982","cit":"РФ","pmed":"","pflu":"","psan":""},{"id":"Бур0301772","fio":"Джуманова Муазама Холдоровна","role":"Повар","rate":260,"sal":null,"med":"","flu":"","san":"","legal":"ООО «БРУТ»","hired":"07.12.2025","dob":"16.04.1989","cit":"РФ","pmed":"","pflu":"","psan":""},{"id":"Бур0312384","fio":"Ермолина Светлана Руслановна","role":"Уборка · ночь","rate":290,"sal":null,"med":"","flu":"","san":"","legal":"ООО «ПРАВИЛЬНОЕ РЕШЕНИЕ»","hired":"19.04.2026","dob":"23.11.2007","cit":"РФ","pmed":"","pflu":"","psan":""},{"id":"Бур0325406","fio":"Коваленко Сергей Дмитриевич","role":"Член бригады","rate":260,"sal":null,"med":"09.02.2027","flu":"02.02.2027","san":"09.02.2028","legal":"ООО «БУРГЕР РУС»","hired":"11.09.2026","dob":"31.10.1994","cit":"Россия","pmed":"09.02.2026","pflu":"02.02.2026","psan":"09.02.2026"},{"id":"Бур0325206","fio":"Коротина Карина Юрьевна","role":"Повар","rate":250,"sal":null,"med":"","flu":"","san":"","legal":"ООО «Быстрый старт»","hired":"09.09.2026","dob":"12.04.2007","cit":"РФ","pmed":"","pflu":"","psan":""},{"id":"Бур0159674","fio":"Крисько Сергей Иванович","role":"Доставка","rate":1,"sal":null,"med":"","flu":"","san":"","legal":"ООО «СмартТех 24»","hired":"27.12.2021","dob":"06.10.1961","cit":"РФ","pmed":"","pflu":"","psan":""},{"id":"Бур0303212","fio":"Львова Анастасия Александровна","role":"Кассир","rate":270,"sal":null,"med":"27.02.2027","flu":"27.02.2027","san":"13.02.2028","legal":"ООО «ЛЮМИНАР»","hired":"15.11.2026","dob":"29.06.2000","cit":"РФ","pmed":"27.02.2026","pflu":"27.02.2026","psan":"13.02.2026"},{"id":"Бур0248335","fio":"Малиети Самригол","role":"Кассир (универсал)","rate":270,"sal":null,"med":"06.03.2027","flu":"06.03.2027","san":"12.03.2028","legal":"ООО «Мануфактура»","hired":"24.04.2024","dob":"07.02.1996","cit":"Индонезия","pmed":"06.03.2026","pflu":"06.03.2026","psan":"12.03.2026"},{"id":"Бур0318525","fio":"Матьякубова Нигара","role":"Кассир","rate":270,"sal":null,"med":"","flu":"","san":"","legal":"ООО «Быстрый старт»","hired":"26.06.2026","dob":"16.03.1995","cit":"Туркменистан","pmed":"","pflu":"","psan":""},{"id":"Бур0214246","fio":"Овчинников Фёдор Николаевич","role":"Член бригады","rate":270,"sal":null,"med":"18.12.2026","flu":"18.12.2026","san":"23.03.2028","legal":"ООО «БУРГЕР РУС»","hired":"18.03.2025","dob":"17.05.2002","cit":"Россия","pmed":"18.12.2025","pflu":"18.12.2025","psan":"23.03.2026"},{"id":"Бур0131869","fio":"Олефиренко Валентин Евгеньевич","role":"Менеджер смены","rate":null,"sal":64000,"med":"07.07.2027","flu":"07.07.2027","san":"19.02.2027","legal":"ООО «БУРГЕР РУС»","hired":"23.11.2021","dob":"24.09.1993","cit":"Россия","pmed":"07.07.2026","pflu":"07.07.2026","psan":"19.02.2025"},{"id":"Бур0325343","fio":"Пармар Кавьябен Джагдишбхаи","role":"Повар","rate":260,"sal":null,"med":"14.09.2027","flu":"14.09.2027","san":"01.10.2028","legal":"ООО «Быстрый старт»","hired":"10.09.2026","dob":"26.08.2005","cit":"Индия","pmed":"14.09.2026","pflu":"14.09.2026","psan":"01.10.2026"},{"id":"Бур0330321","fio":"Позднякова Софья Олеговна","role":"Член бригады","rate":250,"sal":null,"med":"","flu":"","san":"","legal":"ООО «БУРГЕР РУС»","hired":"29.10.2026","dob":"20.09.2008","cit":"Россия","pmed":"","pflu":"","psan":""},{"id":"Бур0073966","fio":"Поповцев Андрей Олегович","role":"Директор ресторана","rate":null,"sal":87000,"med":"04.02.2027","flu":"04.02.2027","san":"10.06.2028","legal":"ООО «БУРГЕР РУС»","hired":"27.01.2022","dob":"02.11.1991","cit":"Россия","pmed":"04.02.2026","pflu":"04.02.2026","psan":"10.06.2026"},{"id":"Бур0325073","fio":"Поташева Диана Витальевна","role":"Кассир","rate":260,"sal":null,"med":"18.09.2027","flu":"18.09.2027","san":"22.09.2028","legal":"ООО «Быстрый старт»","hired":"08.09.2026","dob":"08.06.2008","cit":"РФ","pmed":"18.09.2026","pflu":"18.09.2026","psan":"22.09.2026"},{"id":"Бур0289030","fio":"Садживан Амал","role":"Уборка · ночь","rate":290,"sal":null,"med":"","flu":"","san":"","legal":"ООО «ПРАВИЛЬНОЕ РЕШЕНИЕ»","hired":"15.07.2025","dob":"16.09.2002","cit":"Индия","pmed":"","pflu":"","psan":""},{"id":"Бур0283783","fio":"Сирегар Раджес","role":"Повар","rate":270,"sal":null,"med":"05.06.2027","flu":"05.06.2027","san":"05.10.2027","legal":"ООО «ТИМВОРК»","hired":"16.06.2026","dob":"15.03.2005","cit":"Индонезия","pmed":"05.06.2026","pflu":"05.06.2026","psan":"05.10.2025"},{"id":"Бур0243015","fio":"Хропов Михаил Сергеевич","role":"Повар","rate":260,"sal":null,"med":"","flu":"","san":"","legal":"ООО «Быстрый старт»","hired":"12.03.2026","dob":"13.12.2005","cit":"РФ","pmed":"","pflu":"","psan":""},{"id":"Бур0328517","fio":"Худайбергенова Муниса","role":"Кассир","rate":250,"sal":null,"med":"05.11.2027","flu":"20.01.2027","san":"10.11.2028","legal":"ООО «Быстрый старт»","hired":"13.10.2026","dob":"31.03.2001","cit":"Туркменистан","pmed":"05.11.2026","pflu":"20.01.2026","psan":"10.11.2026"},{"id":"Бур0144140","fio":"Царёва Анна Александровна","role":"Менеджер смены","rate":null,"sal":61000,"med":"18.12.2026","flu":"18.12.2026","san":"23.03.2028","legal":"ООО «БУРГЕР РУС»","hired":"11.07.2025","dob":"30.04.2002","cit":"Россия","pmed":"18.12.2025","pflu":"18.12.2025","psan":"23.03.2026"},{"id":"Бур0279412","fio":"Шохова Евгения Анатольевна","role":"Член бригады","rate":270,"sal":null,"med":"07.04.2027","flu":"17.02.2027","san":"04.05.2027","legal":"ООО «БУРГЕР РУС»","hired":"04.04.2025","dob":"31.05.2004","cit":"Россия","pmed":"07.04.2026","pflu":"17.02.2026","psan":"04.05.2025"},{"id":"Бур0322476","fio":"Юлдошева Нигора Тошматовна","role":"Повар","rate":260,"sal":null,"med":"","flu":"","san":"","legal":"ООО «Быстрый старт»","hired":"04.08.2026","dob":"13.02.1985","cit":"Таджикистан","pmed":"","pflu":"","psan":""}];
+var MONTHS=['Январь 2026','Февраль 2026','Март 2026','Апрель 2026','Май 2026','Июнь 2026','Июль 2026','Август 2026','Сентябрь 2026','Октябрь 2026','Ноябрь 2026','Декабрь 2026'];
+
+var SHORT={"Бур0309621":"Максим А.","Бур0206210":"Кристина Б.","Бур0294126":"Татьяна Б.","Бур0320152":"Прияншу В.","Бур0327022":"Полина В.","Бур0263863":"Дмитрий Д.","Бур0301772":"Муазама Д.","Бур0312384":"Светлана Е.","Бур0325406":"Сергей К.","Бур0325206":"Карина К.","Бур0159674":"Сергей К.","Бур0303212":"Анастасия Л.","Бур0248335":"Самригол М.","Бур0318525":"Нигара М.","Бур0214246":"Фёдор О.","Бур0131869":"Валентин О.","Бур0325343":"Кавьябен П.","Бур0330321":"Софья П.","Бур0073966":"Андрей П.","Бур0325073":"Диана П.","Бур0289030":"Амал С.","Бур0283783":"Раджес С.","Бур0243015":"Михаил Х.","Бур0328517":"Муниса Х.","Бур0144140":"Анна Ц.","Бур0279412":"Евгения Ш.","Бур0322476":"Нигора Ю."};
+function el(id){return document.getElementById(id)}
+function load(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}}
+function save(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+var staff=load('staff_v'+DATA_V)||DEF_STAFF.slice();
+var pay=load('pay_v'+DATA_V)||{};
+var tasks=load('tasks_v'+DATA_V)||[
+ {id:'t1',t:'Прозвонить поставщику кофе',note:'',d:'',done:false,rem:120000},
+ {id:'t2',t:'Проверить график ночных смен',note:'ЧЧ НУ перерасход +31',d:'',done:false},
+ {id:'t3',t:'Отправить P&L в офис',note:'',d:'сегодня',done:false}];
+var set=load('set')||{name:'Юлия',rest:'829',theme:'dark',notif:true,lite:'auto'};
+var RK='reports_v8';var reportsCleared=!!load('rclr');
+var reports=load(RK)||seedReports();
+function seedReports(){var r={};save(RK,r);return r}
+var selId=null,editId=null,mi=10,staffFilter='all';
+function saveAll(){save('staff_v'+DATA_V,staff);save('pay_v'+DATA_V,pay);save('tasks_v'+DATA_V,tasks);save('set',set);save('rclr',reportsCleared)}
+if(typeof fbStaffDirty==='function'){try{fbStaffDirty()}catch(e){}}
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;')}
+function rateStr(s){return s.sal?(s.sal.toLocaleString('ru-RU'))+' ₽/мес':(s.rate? s.rate+' ₽/ч':'—')}
+function shortName(fio){var p=fio.split(' ');return p[1]+' '+p[0][0]+'.'}
+function parseD(v){if(!v)return null;var p=v.split('.');if(p.length===3)return new Date(+p[2],+p[1]-1,+p[0]);var d=new Date(v);return isNaN(d)?null:d}
+function isExp(s){var now=new Date();return [s.med,s.flu,s.san].some(function(v){var d=parseD(v);return d&&d<now})}
+function show(id){document.querySelectorAll('.scr').forEach(function(s){s.classList.toggle('active',s.id===id)});window.scrollTo(0,0)}
+function navBtn(id){document.querySelectorAll('.nav button').forEach(function(b){b.classList.toggle('on',b.dataset.to===id)})}
+function toast(m){var t=el('toast');t.textContent=m;t.style.display='block';setTimeout(function(){t.style.display='none'},4000)}
+var _lowDev=(navigator.deviceMemory!==undefined&&navigator.deviceMemory<=4)||(navigator.hardwareConcurrency!==undefined&&navigator.hardwareConcurrency<=3);
+function isLite(){if(set.lite==='on')return true;if(set.lite==='off')return false;return _lowDev}
+function tick(){var d=new Date(),lite=isLite();var s=lite?d.toTimeString().slice(0,5):d.toTimeString().slice(0,8);if(el('clock').textContent!==s)el('clock').textContent=s;var h=d.getHours();var g=(h<6?'Доброй ночи':h<12?'Доброе утро':h<18?'Добрый день':'Добрый вечер');var gt=g+', '+(set.name||'');if(el('greet').textContent!==gt)el('greet').textContent=gt;var ds=d.toLocaleDateString('ru-RU',{weekday:'long',day:'numeric',month:'long'});if(el('datestr').textContent!==ds)el('datestr').textContent=ds}
+var _ti=null;function loopTick(){if(_ti)clearTimeout(_ti);_ti=setTimeout(function(){if(document.hidden){_ti=null;return}tick();loopTick()},isLite()?15000:1000)}
+document.addEventListener('visibilitychange',function(){if(!document.hidden){tick();loopTick()}})
+function info(s){if(!s.legal)return '';var a='<div class="row mut">'+esc(s.legal)+' · № '+esc(s.id)+'</div>';var d2=[];if(s.hired)d2.push('принят '+s.hired);if(s.dob)d2.push('др '+s.dob);if(s.cit)d2.push(s.cit);var b=d2.length?'<div class="row mut">'+d2.map(esc).join(' · ')+'</div>':'';var pr=[];if(s.pmed)pr.push('мед '+s.pmed);if(s.pflu)pr.push('флюра '+s.pflu);if(s.psan)pr.push('гигтест '+s.psan);var c=pr.length?'<div class="row mut">Пройдены: '+pr.map(esc).join(' · ')+'</div>':'';return a+b+c}
+function renderStaff(q){q=(q||'').trim().toLowerCase();var list=staff.filter(function(s){var okq=!q||s.fio.toLowerCase().indexOf(q)>=0;var okf=staffFilter==='all'||isExp(s);return okq&&okf});
+el('staffList').innerHTML=list.map(function(s){var badges=[['Медкомиссия до',s.med],['Флюорография до',s.flu],['Санминимум до',s.san]].map(function(b){var d=parseD(b[1]);var cls=!b[1]?'na':(d&&d<new Date()?'bad':'ok');var txt=!b[1]?b[0]+' —':b[0]+' '+b[1];return '<span class="badge '+cls+'">'+txt+'</span>'}).join('');
+var red=isExp(s)?' red':'';var tag=s.sal?'<span class="tag">оклад</span>':'';
+return '<article class="card sc'+red+'" data-act="staff-edit" data-id="'+esc(s.id)+'"><div class="row"><b>'+esc(s.fio)+'</b><span class="mut">'+esc(s.role)+'</span></div><div class="row"><span class="rate">'+rateStr(s)+'</span>'+tag+'</div>'+info(s)+'<div class="badges">'+badges+'</div></article>'}).join('')||'<p class="mut">Никого не нашлось</p>';
+var exp=staff.filter(isExp).length;el('cntAll').textContent='Все · '+staff.length;el('cntExp').textContent='Просрочено · '+exp}
+function renderTasks(){el('taskList').innerHTML=tasks.map(function(t){return '<div class="card task'+(t.done?' done':'')+'"><button class="circ" data-act="toggle" data-id="'+esc(t.id)+'"></button><div class="tg"><b>'+esc(t.t)+'</b>'+(t.note?'<span class="mut">'+esc(t.note)+'</span>':'')+(t.d?'<span class="mut">срок: '+esc(t.d)+'</span>':'')+'</div><button class="x" data-act="deltask" data-id="'+esc(t.id)+'">✕</button></div>'}).join('')}
+function renderChips(q){q=(q||'').trim().toLowerCase();var list=staff.filter(function(s){return !s.sal&&(!q||s.fio.toLowerCase().indexOf(q)>=0)});
+el('chipRow').innerHTML=list.map(function(s){return '<button class="chip'+(s.id===selId?' on':'')+'" data-act="sel" data-id="'+esc(s.id)+'">'+esc(SHORT[s.id]||shortName(s.fio))+'</button>'}).join('')}
+function curStaff(){return staff.filter(function(s){return !s.sal})}
+function renderPay(){var c=el('payCard'),e=el('payEmpty');if(!selId){c.hidden=true;e.hidden=false;return}var s=staff.find(function(x){return x.id===selId});if(!s){selId=null;c.hidden=true;e.hidden=false;return}
+c.hidden=false;e.hidden=true;el('pName').textContent=s.fio;el('pRole').textContent=s.role+' · '+rateStr(s);
+var st=pay[selId]||{h1:'',h2:'',fines:[]};el('h1').value=st.h1||'';el('h2').value=st.h2||'';renderFines(st);recalc()}
+function renderFines(st){el('fines').innerHTML=(st.fines||[]).map(function(f,i){return '<div class="fine"><span>Штраф '+(i+1)+'</span><input data-fine="'+i+'" inputmode="numeric" value="'+(f.a||'')+'"><button class="x" data-act="delfine" data-i="'+i+'">✕</button></div>'}).join('')}
+function st(){if(!pay[selId])pay[selId]={h1:'',h2:'',fines:[]};return pay[selId]}
+function num(v){var n=parseFloat(String(v).replace(',','.'));return isNaN(n)?0:n}
+function recalc(){if(!selId)return;var s=staff.find(function(x){return x.id===selId});var p=st();var r=s.rate||0;
+p.h1=el('h1').value;p.h2=el('h2').value;var a=num(p.h1)*r,b=num(p.h2)*r,fs=(p.fines||[]).reduce(function(t,f){return t+num(f.a)},0);
+el('sum1').textContent=rub(a);el('sum2').textContent=rub(b);el('accrued').textContent=rub(a+b);el('finesSum').textContent=rub(fs);el('total').textContent=rub(a+b-fs);save('pay_v'+DATA_V,pay)}
+function rub(n){return n.toLocaleString('ru-RU',{maximumFractionDigits:0})+' ₽'}
+function updTips(){var live=!reportsCleared;el('tipsLive').hidden=!live;el('tipsEmpty').hidden=live;el('tipsCount').textContent=live?'советы по твоим цифрам · 5 подсказок':'советы по твоим цифрам'}
+function applyState(){el('topbar').textContent='Ресторан '+(set.rest||'829');el('restline').textContent='Ресторан '+(set.rest||'829');el('s-name').value=set.name||'';el('s-rest').value=set.rest||'829';el('themeLbl').textContent=(set.theme==='light'?'светлая':'тёмная')+' · нажми, чтобы переключить';el('notifLbl').textContent=set.notif?'включены · напоминания о задачах':'выключены';document.body.classList.toggle('light',set.theme==='light');if(el('liteLbl'))el('liteLbl').textContent=(set.lite==='on'?'включён':set.lite==='off'?'выключен':'авто')+' · экономит батарею';document.documentElement.classList.toggle('lite',isLite());el('dashData').hidden=reportsCleared;el('dashEmpty').hidden=!reportsCleared;updTips()}
+/* ВАЖНО: med/flu/san в данных — это уже даты «ДО» (истечения), не даты прохождения. */
+
+
+
+
+
+
+
+
+
+
+
+document.addEventListener('click',function(e){var b=e.target.closest('[data-act]');if(!b)return;var act=b.dataset.act;try{switch(act){
+case 'nav':show(b.dataset.to);navBtn(b.dataset.to);break;
+case 'staff-edit':openEmp(b.dataset.id);break;
+case 'staff-add':openEmp(null);break;
+case 'empsave':empSave();break;
+case 'empdel':empDel();break;
+case 'sel':selId=b.dataset.id;renderChips();renderPay();break;
+case 'addfine':st().fines.push({a:''});save('pay_v'+DATA_V,pay);renderFines(st());recalc();break;
+case 'delfine':st().fines.splice(+b.dataset.i,1);save('pay_v'+DATA_V,pay);renderFines(st());recalc();break;
+case 'resethours':st().h1='';st().h2='';save('pay_v'+DATA_V,pay);renderPay();break;
+case 'toggle':{var t=tasks.find(function(x){return x.id===b.dataset.id});if(t){t.done=!t.done;save('tasks_v'+DATA_V,tasks);renderTasks()}break}
+case 'deltask':tasks=tasks.filter(function(x){return x.id!==b.dataset.id});save('tasks_v'+DATA_V,tasks);renderTasks();break;
+case 'newtask':show('s-newtask');break;
+case 'savetask':{var txt=el('nt-text').value.trim();if(!txt){toast('Напиши текст задачи');break}tasks.push({id:'t'+Date.now(),t:txt,note:'',d:el('nt-date').value||'',done:false});el('nt-text').value='';el('nt-date').value='';save('tasks_v'+DATA_V,tasks);renderTasks();show('s-tasks');break}
+case 'f-all':staffFilter='all';el('cntAll').classList.add('on');el('cntExp').classList.remove('on');renderStaff(el('staffSearch').value);break;
+case 'f-exp':staffFilter='exp';el('cntExp').classList.add('on');el('cntAll').classList.remove('on');renderStaff(el('staffSearch').value);break;
+case 'theme':set.theme=set.theme==='light'?'dark':'light';save('set',set);applyState();break;
+case 'notif':set.notif=!set.notif;save('set',set);applyState();break;
+case 'lite':set.lite=set.lite==='on'?'off':set.lite==='off'?'auto':'on';save('set',set);applyState();loopTick();break;
+case 'clear':reportsCleared=true;reports={};save('rclr',reportsCleared);save(RK,reports);applyState();renderUploadStatus();toast('Данные отчётов очищены');break;
+case 'mprev':mi=(mi+MONTHS.length-1)%MONTHS.length;updMonth();break;
+case 'mnext':mi=(mi+1)%MONTHS.length;updMonth();break;
+case 'q':el('qDetail').textContent=quartText(b.dataset.q);break;
+case 'pl-load':el('pl-file').click();break;
+case 'lc-load':el('lc-file').click();break;
+}}catch(err){console.error(err)}});
+document.addEventListener('input',function(e){var t=e.target;try{
+if(t.id==='staffSearch')renderStaff(t.value);
+if(t.id==='paySearch')renderChips(t.value);
+if(t.id==='s-name'){set.name=t.value;save('set',set);tick()}
+if(t.id==='s-rest'){set.rest=t.value;save('set',set);applyState()}
+if(t.id==='h1'||t.id==='h2')recalc();
+if(t.dataset.fine!==undefined&&selId){st().fines[+t.dataset.fine].a=t.value;save('pay_v'+DATA_V,pay);recalc()}
+}catch(err){console.error(err)}});
+function openEmp(id){editId=id;var s=id?staff.find(function(x){return x.id===id}):null;el('empTitle').textContent=s?'Сотрудник':'Новый сотрудник';el('e-fio').value=s?s.fio:'';el('e-role').value=s?s.role:'';el('e-rate').value=s&&!s.sal?s.rate:'';el('e-med').value=s&&s.med?iso(s.med):'';el('e-flu').value=s&&s.flu?iso(s.flu):'';el('e-san').value=s&&s.san?iso(s.san):'';show('s-employee')}
+function iso(v){var d=parseD(v);return d?d.toISOString().slice(0,10):''}
+function empSave(){var fio=el('e-fio').value.trim();if(!fio){toast('Впиши имя');return}var role=el('e-role').value.trim()||'Сотрудник';var rate=num(el('e-rate').value);var med=el('e-med').value,flu=el('e-flu').value,san=el('e-san').value;function ru(d){if(!d)return '';var p=d.split('-');return p[2]+'.'+p[1]+'.'+p[0]}
+if(editId){var s=staff.find(function(x){return x.id===editId});if(s){s.fio=fio;s.role=role;s.rate=rate;s.med=ru(med);s.flu=ru(flu);s.san=ru(san)}}else{staff.push({id:'p'+Date.now(),fio:fio,role:role,rate:rate,sal:null,med:ru(med),flu:ru(flu),san:ru(san)})}
+saveAll();renderStaff(el('staffSearch').value);renderChips(el('paySearch').value);show('s-staff')}
+function empDel(){if(!editId){show('s-staff');return}staff=staff.filter(function(x){return x.id!==editId});delete pay[editId];if(selId===editId)selId=null;saveAll();renderStaff('');renderChips('');renderPay();show('s-staff')}
+function updMonth(){el('mlabel').textContent=MONTHS[mi];renderDash();renderUploadStatus()}
+/* --- v8: загрузка P&L и LC --- */
+var FLD_RE=[['total',/lc\s*total|lc\s*итог|лс\s*total/],['itph',/itph|итпх/],['hhcbr',/чч.{0,6}чбр|чбр.{0,6}чч/],['hhnu',/чч.{0,6}ну(?![а-яё])|ну.{0,6}чч/],['aup',/ауп/],['cbr',/чбр/],['nu',/(^|[^а-яё])ну([^а-яё]|$)|фот\s*ну/],['prem',/прем/],['kom',/комис|ком-/],['res',/резерв/],['save',/эконом/],['fact',/(^|[^а-яё])(lc|лс)([^а-яё]|$)/],['rev',/выручк/]];
+var FLD_LBL={total:'LC total',rev:'выручка',aup:'ФОТ АУП',cbr:'ФОТ ЧБР',nu:'ФОТ НУ',prem:'премии',kom:'комиссии',res:'резерв',itph:'ITPH',hhcbr:'ЧЧ ЧБР',hhnu:'ЧЧ НУ',fact:'LC факт',save:'экономия'};
+function normTxt(s){return String(s).toLowerCase().replace(/ё/g,'е').replace(/[«»"“”]/g,' ').replace(/\u2212/g,'-').replace(/\s+/g,' ').trim()}
+function grpDig(s){var prev;do{prev=s;s=s.replace(/(\d+)[\s\u00a0\u202f]+(\d{3})(?=\D|$)/g,function(m,a,b){return a.length===3?m:a+b})}while(s!==prev);return s}
+function pnum(v){if(v===undefined||v===null)return undefined;var s=String(v).replace(/[\u2212\u2013\u2014]/g,'-').replace(/[\s\u00a0\u202f]/g,'').replace(/[%₽]/g,'').replace(/,/g,'.');var m=s.match(/-?\d+(?:\.\d+)?/);var x=m?parseFloat(m[0]):NaN;return isFinite(x)?x:undefined}
+function rowNums(text){var out=[],re=/-?\d+(?:[.,]\d+)?/g,m;while((m=re.exec(text)))out.push({v:m[0],pos:m.index});return out}
+function findKey(text){for(var i=0;i<FLD_RE.length;i++)if(FLD_RE[i][1].test(text))return FLD_RE[i][0];return null}
+function colIdx(ref){var s=0;for(var i=0;i<ref.length;i++){var c=ref.charCodeAt(i);if(c>=65&&c<=90)s=s*26+c-64;else if(c>=97&&c<=122)s=s*26+c-96;else break}return Math.max(0,s-1)}
+function parseCsv(text){text=String(text).replace(/\r\n?/g,'\n');var line1=text.split('\n')[0]||'';var cC=(line1.match(/,/g)||[]).length,cS=(line1.match(/;/g)||[]).length,cT=(line1.match(/\t/g)||[]).length,d=',';if(cS>cC&&cS>=cT)d=';';if(cT>cC&&cT>=cS)d='\t';
+ var rows=[],row=[],cur='',q=false;
+ for(var i=0;i<text.length;i++){var ch=text[i];
+  if(q){if(ch==='"'){if(text[i+1]==='"'){cur+='"';i++}else q=false}else cur+=ch}
+  else{if(ch==='"')q=true;else if(ch===d){row.push(cur);cur=''}else if(ch==='\n'){row.push(cur);rows.push(row);row=[];cur=''}else cur+=ch}}
+ if(cur!==''||row.length){row.push(cur);rows.push(row)}
+ return rows}
+function assignRow(out,key,text,nums,kind,got){
+ var bw=-1,mb=/бюджет|план/.exec(text);if(mb&&/факт|бюджет/.test(text))bw=mb.index;
+ var val,bval;
+ if(bw>=0){var beforeN=null,afterArr=[];
+  nums.forEach(function(n){var pv=pnum(n.v);if(pv===undefined)return;if(n.pos>bw)afterArr.push(pv);else if(beforeN===null)beforeN=pv});
+  bval=afterArr.length?afterArr[0]:undefined;val=beforeN!==null?beforeN:(afterArr.length>1?afterArr[1]:undefined);
+ }else{val=pnum(nums[0].v);bval=nums.length>1?pnum(nums[1].v):undefined}
+ if(nums.length===1){val=pnum(nums[0].v);bval=undefined}
+ if(key==='save'){if(val!==undefined){out.save=val;got.push(FLD_LBL.save)}return}
+ if(key==='itph'){if(val!==undefined){out.itph=val;got.push(FLD_LBL.itph)}return}
+ if(key==='hhcbr'||key==='hhnu'){if(val!==undefined)out[key]=val;if(bval!==undefined)out[key+'B']=bval;if(val!==undefined||bval!==undefined)got.push(FLD_LBL[key]);return}
+ if(key==='total'||key==='fact'){
+  if(kind==='lc'||/прогноз/.test(text)){if(val!==undefined){out._lcTotal=val;got.push('LC total')}return}
+  if(val!==undefined)out.fact=val;if(bval!==undefined)out.budget=bval;if(val!==undefined||bval!==undefined)got.push('LC факт');return}
+ if(key==='rev'&&kind==='pl'&&Math.abs(val)<1000){if(bval!==undefined){out.fact=val;out.budget=bval;got.push('LC факт')}return}
+ if(val!==undefined)out[key]=val;
+ if(bval!==undefined)out[key+'B']=bval;
+ if(val!==undefined||bval!==undefined)got.push(FLD_LBL[key]||key)}
+function rowsMode(rows,kind){
+ var out={},got=[],miss=0;
+ rows.forEach(function(cells){
+  var rowStr=grpDig(cells.join(' '));
+  if(!rowStr||!rowStr.trim())return;
+  var text=normTxt(rowStr);
+  var key=findKey(text);
+  var nums=rowNums(text);
+  if(!key){if(nums.length)miss++;return}
+  if(!nums.length)return;
+  assignRow(out,key,text,nums,kind,got)});
+ return {vals:out,got:got,miss:miss}}
+function colsMode(rows,kind){
+ for(var i=0;i<rows.length;i++){
+  var map={},cnt=0;
+  for(var j=0;j<rows[i].length;j++){
+   var t=normTxt(rows[i][j]||'');if(!t)continue;
+   var k=findKey(t);if(k&&!map.hasOwnProperty(k)){map[k]=j;cnt++}}
+  if(cnt<3)continue;
+  var dataRow=null,best=null,bestN=-1;
+  for(var r2=0;r2<rows.length;r2++){
+   if(r2===i)continue;
+   var has829=false,nums=0;
+   for(var c2=0;c2<rows[r2].length;c2++){var vv=normTxt(rows[r2][c2]||'');if(vv.indexOf('829')>-1)has829=true;if(pnum(rows[r2][c2])!==undefined)nums++}
+   if(has829){dataRow=rows[r2];break}
+   if(nums>bestN){best=rows[r2];bestN=nums}}
+  if(!dataRow&&bestN>=3)dataRow=best;
+  if(!dataRow)continue;
+  var out={},got=[];
+  for(var kk in map){if(!map.hasOwnProperty(kk))continue;var val=pnum(dataRow[map[kk]]);
+   if(val===undefined)continue;
+   if(kk==='rev'&&kind==='pl'&&Math.abs(val)<1000)continue;
+   out[kk]=val;got.push(FLD_LBL[kk]||kk)}
+  if(Object.keys(out).length>=3)return {vals:out,got:got,miss:0}}
+ return null}
+function smartParse(rows,kind){var c=colsMode(rows,kind);if(c)return c;return rowsMode(rows,kind)}
+function xlsxRows(buf){return new Promise(function(res,rej){
+ try{
+  if(typeof DecompressionStream==='undefined')return rej();
+  var u8=new Uint8Array(buf),dv=new DataView(buf),eocd=-1;
+  for(var i=u8.length-22;i>=0&&i>u8.length-70000;i--){if(u8[i]===80&&u8[i+1]===75&&u8[i+2]===5&&u8[i+3]===6){eocd=i;break}}
+  if(eocd<0)return rej();
+  var cnt=dv.getUint16(eocd+10,true),cdoff=dv.getUint32(eocd+16,true),p=cdoff,files={};
+  for(var f=0;f<cnt;f++){
+   if(dv.getUint32(p,true)!==0x02014b50)return rej();
+   var method=dv.getUint16(p+10,true),csize=dv.getUint32(p+20,true),nlen=dv.getUint16(p+28,true),elen=dv.getUint16(p+30,true),clen=dv.getUint16(p+32,true),lho=dv.getUint32(p+42,true);
+   var name=new TextDecoder().decode(u8.subarray(p+46,p+46+nlen));p+=46+nlen+elen+clen;
+   var lnlen=dv.getUint16(lho+26,true),lelen=dv.getUint16(lho+28,true);
+   files[name]={m:method,c:csize,s:lho+30+lnlen+lelen}}
+  function get(nm){var e=files[nm];if(!e)return Promise.resolve(null);var data=u8.subarray(e.s,e.s+e.c);
+   if(e.m===0)return Promise.resolve(data);
+   return new Response(new Blob([data]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).arrayBuffer().then(function(ab){return new Uint8Array(ab)})}
+  var sheetNames=Object.keys(files).filter(function(n){return /^xl\/worksheets\/sheet\d+\.xml$/.test(n)});
+  Promise.all([get('xl/sharedStrings.xml'),Promise.all(sheetNames.map(function(n){return get(n).then(function(d){return {n:n,d:d}})}))]).then(function(rr){
+   try{
+    var sst=[];
+    if(rr[0]){var dx=new DOMParser().parseFromString(new TextDecoder().decode(rr[0]),'text/xml');
+     Array.prototype.forEach.call(dx.getElementsByTagName('si'),function(si){var ts=si.getElementsByTagName('t'),s='';for(var j2=0;j2<ts.length;j2++)s+=ts[j2].textContent;sst.push(s)})}
+    var allSheets=[];
+    rr[1].forEach(function(sh){if(!sh.d)return;
+     var xml=new TextDecoder().decode(sh.d);
+     var doc=new DOMParser().parseFromString(xml,'text/xml');
+     var rs=doc.getElementsByTagName('row'),out=[];
+     for(var i2=0;i2<rs.length;i2++){var cells=rs[i2].getElementsByTagName('c'),row=[],mx=0;
+      for(var j3=0;j3<cells.length;j3++){var c=cells[j3],ref=c.getAttribute('r')||'A1',t=c.getAttribute('t'),v=c.getElementsByTagName('v')[0],val='';
+       if(t==='s'&&v)val=sst[+v.textContent]||'';
+       else if(t==='inlineStr'){var tt=c.getElementsByTagName('t')[0];val=tt?tt.textContent:''}
+       else if(v)val=v.textContent;
+       row[colIdx(ref)]=val;mx=Math.max(mx,colIdx(ref))}
+      for(var k3=0;k3<=mx;k3++)if(row[k3]===undefined)row[k3]='';
+      out.push(row)}
+     allSheets.push({n:sh.n,rows:out})});
+    if(allSheets.length)res(allSheets);else rej();
+   }catch(e){rej(e)}},rej);
+ }catch(e){rej(e)}})}
+function readFile(f,kind){
+ if(!f)return;var nm=(f.name||'').toLowerCase();
+ if(nm.slice(-4)==='.xls'&&nm.slice(-5)!=='.xlsx'){toast('Старый .xls не поддерживается — пересохрани как .xlsx или CSV');return}
+ if(nm.slice(-5)==='.xlsx'){var fr=new FileReader();
+  fr.onload=function(){xlsxRows(fr.result).then(function(sheets){if(sheets&&sheets.length)applyParsed(kind,sheets);else toast('В файле не нашла таблицу — сохрани как CSV')},function(){toast('Не смогла прочитать Excel — сохрани как CSV')})};
+  fr.readAsArrayBuffer(f);return}
+ var fr2=new FileReader();fr2.onload=function(){applyParsed(kind,parseCsv(String(fr2.result)))};fr2.readAsText(f,'utf-8')}
+function normLc(s){return String(s==null?'':s).toLowerCase().replace(/\u0451/g,'\u0435').replace(/[^a-z\u0430-\u044f0-9%]+/g,' ').replace(/\s+/g,' ').trim()}
+function pnumLc(v){if(v===undefined||v===null)return undefined;var s=String(v).replace(/[\s\u00A0]/g,'').replace(/[%₽]/g,'');if(!s)return undefined;var neg=false;if(/^\(.*\)$/.test(s)){neg=true;s=s.slice(1,-1)}if(s.charAt(0)==='\u2212'||s.charAt(0)==='-'){neg=true;s=s.slice(1)}
+ var cm=s.lastIndexOf(','),dt=s.lastIndexOf('.');
+ if(cm>-1&&dt>-1){if(cm>dt)s=s.replace(/\./g,'').replace(',','.');else s=s.replace(/,/g,'')}
+ else if(cm>-1){var pp=s.split(',');if(pp.length===2&&(pp[1].length!==3||pp[0]==='0'))s=s.replace(',','.');else s=s.replace(/,/g,'')}
+ else if(dt>-1){var p3=s.split('.');if(p3.length>2||(p3.length===2&&p3[1].length===3&&p3[0].length>3))s=s.replace(/\./g,'')}
+ var n=Number(s);if(isNaN(n)||s==='')return undefined;return neg?-n:n}
+function isNumCell(v){return pnumLc(v)!==undefined}
+function rowName(rows,i,codeCol){var r=rows[i]||[],best='',bc='';for(var j=0;j<codeCol;j++){var t=String(r[j]==null?'':r[j]).trim();if(t.length>1&&!isNumCell(t)){if(/[а-яё]/i.test(t)){if(t.length>bc.length)bc=t}else if(!best)best=t}}return bc||best}
+function cellT(rows,i,j){var r=rows[i];return r?String(r[j]==null?'':r[j]).trim():''}
+var PL_CODES={'310_000':'rev','310_001':'revd','400_000':'cogs','520_000':'sal','530_000':'rent','510_000':'roy','655_000':'pdel','600_000':'other'};
+function parsePLSheet(rows){
+ if(!rows||rows.length<5)return null;
+ var codeCol=-1,hr=-1,yearCol=-1,hrSc=-1;
+ for(var i=0;i<rows.length&&i<150;i++){var rr=rows[i]||[];
+  for(var j=0;j<rr.length;j++){var t=String(rr[j]==null?'':rr[j]).trim();
+   if(/^[0-9]{3}_[0-9]{3}$/.test(t)&&codeCol<0)codeCol=j;
+   var tl=normLc(t);if(tl.indexOf('итого')>-1&&tl.indexOf('2026')>-1){var _sc=0,_q2;for(_q2=0;_q2<rr.length;_q2++){if(/янв|фев|мар|апр|ма[йя]|июн|июл|авг|сен|окт|ноя|дек/i.test(String(rr[_q2]==null?'':rr[_q2]).trim()))_sc++}if(hr<0||_sc>hrSc||(_sc===hrSc&&j>yearCol)){hr=i;yearCol=j;hrSc=_sc}}}}
+ if(codeCol<0||hr<0||yearCol<=codeCol)return null;
+ var lr=-1,lb=0;
+ for(var r2=Math.max(0,hr-2);r2<=hr+2&&r2<rows.length;r2++){var c=0;var rr2=rows[r2]||[];
+  for(var j3=0;j3<rr2.length;j3++){var t3=normLc(String(rr2[j3]==null?'':rr2[j3]).trim());
+   if(t3==='факт'||t3==='прогноз'||t3==='бюджет'||t3.indexOf('отклон')===0)c++}
+  if(c>lb){lb=c;lr=r2}}
+ if(lr<0||lb<3)return null;
+ var cols=[],f=-1,b=-1;
+ for(var j2=codeCol+1;j2<yearCol;j2++){
+  var t2=normLc(cellT(rows,lr,j2));
+  if(t2==='факт'||t2==='прогноз'){if(f<0)f=j2}
+  else if(t2==='бюджет'&&f>-1&&b<0)b=j2;
+  else if(t2.indexOf('отклон')===0&&f>-1&&b>-1){cols.push({m:cols.length,fr:f,br:b});f=-1;b=-1}}
+ if(cols.length<3)return null;
+ var out={months:cols.length,data:{},lcPct:{},year:{},first:{}};
+ var taken={};
+ for(var i3=hr+1;i3<rows.length;i3++){
+  var code=String((rows[i3]||[])[codeCol]||'').trim(),nm=normLc(rowName(rows,i3,codeCol));
+  var isLcRow=nm.indexOf('зарплаты ресторанов')>-1&&nm.indexOf('%')>-1;
+  var key=PL_CODES[code]||null;
+  if(!key&&!isLcRow)continue;
+  if(isLcRow){if(taken.lc)continue;taken.lc=true;
+   for(var q=0;q<cols.length;q++){var raw=cellT(rows,i3,cols[q].fr),pv=pnumLc(raw);
+    if(pv!==undefined)out.lcPct[cols[q].m]=/%/.test(raw)?Math.abs(pv):(Math.abs(pv)<=1.5?Math.abs(pv)*100:Math.abs(pv))}
+   continue}
+  if(taken[key])continue;taken[key]=true;
+  var d={};for(var q2=0;q2<cols.length;q2++){
+   var fv=pnumLc(cellT(rows,i3,cols[q2].fr)),bv=pnumLc(cellT(rows,i3,cols[q2].br));
+   if(fv!==undefined||bv!==undefined)d[cols[q2].m]={f:fv,b:bv}}
+  if(!Object.keys(d).length)continue;
+  out.data[key]=d;out.first[key]=i3+1}
+ var keep=[],dead={};
+ for(var q4=0;q4<cols.length;q4++){var has=false;
+  for(var k2 in out.data){var mm=out.data[k2][q4];if(mm&&mm.f!==undefined)has=true}
+  if(has)keep.push(q4);else dead[q4]=true}
+ if(keep.length>=3&&keep.length<cols.length){
+  var nd={},nlc={},remap={};
+  keep.forEach(function(ci,ni){remap[ci]=ni});
+  for(var k3 in out.data){var d2={};for(var n2=0;n2<keep.length;n2++){if(out.data[k3][keep[n2]])d2[n2]=out.data[k3][keep[n2]]}nd[k3]=d2}
+  for(var m5 in out.lcPct){if(!dead[m5])nlc[remap[m5]]=out.lcPct[m5]}
+  out.data=nd;out.lcPct=nlc;out.months=keep.length}
+ for(var k4 in out.data){
+  var row=out.first[k4]-1;
+  var yf=pnumLc(cellT(rows,row,yearCol)),yb=pnumLc(cellT(rows,row,yearCol+1));
+  var s=0,sb=0;
+  for(var q5=0;q5<out.months;q5++){var mv=out.data[k4][q5];
+   if(mv&&mv.f!==undefined)s+=mv.f;if(mv&&mv.b!==undefined)sb+=mv.b}
+  var okf=(yf!==undefined)?(Math.abs(s-yf)<=Math.abs(yf)*0.015+1):true;
+  out.year[k4]={f:(yf!==undefined&&!okf)?s:yf,b:yb,calc:s,calcB:sb,ok:(yf!==undefined&&!okf)?true:okf,
+   fixed:(yf!==undefined&&!okf)?true:false}}
+ return Object.keys(out.data).length?out:null}
+function parsePL(sheets){var best=null;(Array.isArray(sheets)?sheets:[]).forEach(function(sh){var r=parsePLSheet(sh.rows||sh);if(r&&(!best||r.months>best.months))best=r});return best}
+function parseLCSheet(rows){
+ if(!rows||rows.length<10)return null;
+ var r829=-1;
+ for(var i=0;i<rows.length;i++){var rr=rows[i]||[];for(var j=0;j<rr.length;j++){if(String(rr[j]).trim()==='829'){r829=i;break}}if(r829>-1)break}
+ if(r829<0)return null;
+ var hr=-1,sp=-1,pp=-1,bp=-1;
+ for(var i2=0;i2<Math.min(r829+1,rows.length)&&hr<0;i2++){var c1=-1,c2=-1,c3=-1,rr2=rows[i2]||[];
+  for(var j2=0;j2<rr2.length;j2++){var t=normLc(rr2[j2]);
+   if(c1<0&&t==='прогноз')c1=j2;else if(c2<0&&t==='план')c2=j2;else if(c3<0&&t==='бюджет')c3=j2}
+  if(c1>-1&&c2>-1&&c3>-1){hr=i2;sp=c1;pp=c2;bp=c3}}
+ if(hr<0)return null;
+ var W=(pp>sp)?(pp-sp):((bp>pp)?(bp-pp):11);if(W<3||W>16)return null;
+ var labels=rows[hr+1]||[];
+ function pickCol(start,req,excl){for(var o=0;o<W;o++){var t=normLc(labels[start+o]||'');if(!t)continue;var ok=true;for(var a=0;a<req.length;a++)if(t.indexOf(req[a])<0)ok=false;if(!ok)continue;var bad=false;for(var b2=0;b2<(excl||[]).length;b2++)if(t.indexOf(excl[b2])>-1)bad=true;if(!bad)return start+o}return -1}
+ var colsMap={rev:pickCol(sp,['выручк'],[]),lc:pickCol(sp,['lc'],[]),itph:pickCol(sp,['itph'],[]),
+  hhcbr:pickCol(sp,['чч','чбр'],[]),hhnu:pickCol(sp,['чч','ну'],[]),
+  aup:pickCol(sp,['ауп'],['чч']),cbr:pickCol(sp,['чбр'],['чч']),nu:pickCol(sp,['ну'],['чч']),
+  prem:pickCol(sp,['прем'],['чч']),kom:pickCol(sp,['ком'],['чч']),res:pickCol(sp,['резерв'],['чч'])};
+ var row=rows[r829],fc={},pl={},bg={};
+ ['rev','lc','itph','hhcbr','hhnu','aup','cbr','nu','prem','kom','res'].forEach(function(kk){
+  var cc=colsMap[kk];if(cc==null||cc<0)return;
+  var fv=pnumLc(row[cc]),pv=pnumLc(row[cc+(pp-sp)]),bv=pnumLc(row[cc+(bp-sp)]);
+  if(fv!==undefined)fc[kk]=fv;if(pv!==undefined)pl[kk]=pv;if(bv!==undefined)bg[kk]=bv});
+ if(fc.lc===undefined){
+  for(var o2=0;o2<W;o2++){var v=pnumLc(row[sp+o2]),vp=pnumLc(row[pp+o2]);
+   if(v!==undefined&&v>0.1&&v<0.4&&fc.lc===undefined)fc.lc=v;
+   if(vp!==undefined&&vp>0.1&&vp<0.4&&pl.lc===undefined)pl.lc=vp}}
+ if(fc.lc===undefined)return null;
+ var mMonth=null;
+ for(var i4=0;i4<Math.min(30,rows.length);i4++){var r4=rows[i4]||[];
+  for(var j4=0;j4<r4.length;j4++){var t4=normLc(r4[j4]);
+   if(t4==='month_num'||t4==='month num'){for(var k4=j4+1;k4<Math.min(j4+4,r4.length);k4++){var mv2=parseInt(r4[k4],10);if(mv2>=1&&mv2<=12){mMonth=mv2;break}}}
+   if(mMonth)break}
+  if(mMonth)break}
+ var out={ok:true,m:(mMonth?mMonth-1:null)};
+ ['rev','lc','itph','hhcbr','hhnu','aup','cbr','nu','prem','kom','res'].forEach(function(kk){
+  if(fc[kk]!==undefined)out[kk]=fc[kk];if(pl[kk]!==undefined)out['p_'+kk]=pl[kk];if(bg[kk]!==undefined)out['b_'+kk]=bg[kk]});
+ return out}
+function parseLC(sheets){var res=null;(Array.isArray(sheets)?sheets:[]).forEach(function(sh){if(res&&res.ok)return;var r=parseLCSheet(sh.rows||sh);if(r&&r.ok)res=r});return res}
+function collectMonth(pr,i){var d={};['rev','revd','cogs','sal','rent','roy','pdel','other'].forEach(function(kk){var src=pr.data[kk];if(!src||src[i]===undefined)return;if(src[i].f!==undefined||src[i].b!==undefined)d[kk]={f:src[i].f,b:src[i].b}});return Object.keys(d).length?d:null}
+function fmtMoney(v){if(v===undefined||v===null||isNaN(Number(v)))return '—';var n=Number(v),a=Math.abs(n),sg=n<0?'−':'';
+ if(a>=1000000)return sg+(a/1000000).toLocaleString('ru-RU',{maximumFractionDigits:2})+' млн ₽';
+ if(a>=1000)return sg+(a/1000).toLocaleString('ru-RU',{maximumFractionDigits:1})+' тыс ₽';
+ return sg+a.toLocaleString('ru-RU')+' ₽'}
+function lcBrief(){var r=reports[mi]||{},lc=r.lc||{},pl=r.pl||{};
+ if(lc.total!==undefined){var t='LC total '+fmtPct(lc.total,true)+'%';
+  if(lc.plan!==undefined)t+=' против плана '+fmtPct(lc.plan,false)+'% · дельта '+fmtPct(lc.total-lc.plan,true)+' п.п.';
+  if(lc.itph!==undefined)t+='<br>ITPH '+fmtPct(lc.itph,false)+(lc.planItph!==undefined?' против плана '+fmtPct(lc.planItph,false):'');
+  if(lc.hhcbr!==undefined)t+='<br>ЧЧ: ЧБР '+fmtInt(lc.hhcbr)+(lc.planHhcbr!==undefined?' из '+fmtInt(lc.planHhcbr):'')+', НУ '+fmtInt(lc.hhnu)+(lc.planHhnu!==undefined?' из '+fmtInt(lc.planHhnu):'');
+  return t}
+ if(pl.lc!==undefined)return 'LC '+fmtPct(pl.lc,false)+'% — расчёт из P&L (зарплата к выручке)';
+ return 'На этот месяц отчётов нет — загрузи P&L или LC в Меню.'}
+function todayStr(){return new Date().toLocaleDateString('ru-RU').slice(0,5)}
+function applyParsed(kind,data){
+ try{
+  var sheets=(Array.isArray(data)&&data.length&&data[0]&&data[0].rows!==undefined)?data:(Array.isArray(data)?[{n:'',rows:data}]:[]);
+  if(kind==='pl'){
+   var pr=parsePL(sheets);
+   if(pr&&pr.months>0){
+    var today=todayStr(),cnt=0;
+    for(var i=0;i<12;i++){var d=collectMonth(pr,i);if(!d)continue;
+     var r=reports[i]||(reports[i]={});r.pl={m:d,lc:pr.lcPct[i]};r.u=r.u||{};r.u.pl=today;cnt++}
+    var yk=Object.keys(pr.year||{});
+    if(yk.length){var yd={},yok=true;yk.forEach(function(k){yd[k]={f:pr.year[k].f,b:pr.year[k].b};if(pr.year[k].f!==undefined&&!pr.year[k].ok)yok=false});
+     reports._year={d:yd,ok:yok,src:today}}
+    saveReports();
+    var msg='P&L загружен: месяцы 2026 · итог года '+(reports._year?(reports._year.ok?'сходится':'с расходом — проверь'):'');
+    el('plStatus').textContent=msg+' · '+today;
+    toast(msg);return}
+  } else {
+   var lr=null;(Array.isArray(sheets)?sheets:[]).forEach(function(sh){if(lr&&lr.ok)return;var rr=parseLCSheet(sh.rows||sh);if(rr&&rr.ok)lr=rr});
+   if(lr&&lr.ok){
+    var t=(lr.m!==undefined&&lr.m!==null)?lr.m:mi;
+    var r2=reports[t]||(reports[t]={});
+    r2.lc={total:lr.lc!==undefined?(lr.lc<=1.5?lr.lc*100:lr.lc):undefined,plan:lr.p_lc!==undefined?(lr.p_lc<=1.5?lr.p_lc*100:lr.p_lc):undefined,budget:lr.b_lc!==undefined?(lr.b_lc<=1.5?lr.b_lc*100:lr.b_lc):undefined,
+     rev:lr.rev,planRev:lr.p_rev,itph:lr.itph,planItph:lr.p_itph,hhcbr:lr.hhcbr,planHhcbr:lr.p_hhcbr,hhnu:lr.hhnu,planHhnu:lr.p_hhnu,dc:{}};
+    ['aup','cbr','nu','prem','kom','res'].forEach(function(kk){
+     if(lr[kk]!==undefined&&lr['p_'+kk]!==undefined)r2.lc.dc[kk]=(Math.abs(lr[kk]-lr['p_'+kk])<=1.5?(lr[kk]-lr['p_'+kk])*100:(lr[kk]-lr['p_'+kk]));
+     else if(lr[kk]!==undefined)r2.lc.dc[kk]=(Math.abs(lr[kk])<=1.5?lr[kk]*100:lr[kk])});
+    r2.u=r2.u||{};r2.u.lc=todayStr();r2.u.lcM=MONTHS[t];
+    var wasOther=(t!==mi);
+    if(wasOther){mi=t;updMonth()}
+    saveReports();
+    el('lcStatus').textContent='Загружено: '+MONTHS[t]+' · LC '+fmtPct(r2.lc.total,true)+'% против плана '+fmtPct(r2.lc.plan,false)+'% · '+r2.u.lc+(wasOther?' (месяц из файла)':'');
+    toast('LC загружен: '+MONTHS[t]);return}
+  }
+  var flat=(Array.isArray(sheets)?(sheets[0]?sheets[0].rows:[]):(data||[]))||[];
+  var parsed=smartParse(flat,kind);
+  var total=Object.keys(parsed.vals).length;
+  if(!total){toast('Знакомых строк не нашла — пришли файл мне, настрою разбор');el(kind+'Status').textContent='Файл прочитан, но знакомых строк не нашла';return}
+  var r3=reports[mi]||(reports[mi]={});r3[kind]=r3[kind]||{};r3.u=r3.u||{};
+  Object.keys(parsed.vals).forEach(function(kk){var v=parsed.vals[kk];if(v===undefined)return;
+   if(kk==='_lcTotal'){r3.lc=r3.lc||{};r3.lc.total=v}
+   else if(kind==='pl'){r3.pl[kk]=v}
+   else{if(kk==='fact'){r3.lc.total=v}else r3.lc[kk]=v}});
+  r3.u[kind]=todayStr();
+  saveReports();
+  var got=parsed.got.slice(0,6).join(', ')+(parsed.got.length>6?'…':'');
+  toast('Загружено: '+got);
+  el(kind+'Status').textContent='Загружено: '+parsed.got.join(', ')+(parsed.miss?' · строк без распознавания: '+parsed.miss:'');
+ }catch(e){toast('Ошибка разбора файла')}}
+function saveReports(){save(RK,reports);renderDash();renderUploadStatus()}
+function clsD(v){var n=Number(v);return n<0?'green':n>0?'redc':''}
+function pctOrDash(v){return v===undefined?'—':fmtPct(v,false)+'%'}
+function fmtPct(v,sign){if(v===undefined||v===null||isNaN(Number(v)))return '—';var n=Number(v);return (sign?(n>0?'+':n<0?'−':''):'')+Math.abs(n).toLocaleString('ru-RU',{maximumFractionDigits:2})}
+function fmtInt(v){if(v===undefined||v===null||isNaN(Number(v)))return '—';var n=Number(v);return (n<0?'−':'')+Math.abs(n).toLocaleString('ru-RU',{maximumFractionDigits:0})}
+function renderDash(){
+ var r=reports[mi]||{},lc=r.lc||{},pl=r.pl||{},yr=reports._year;
+ var hasLc=lc.total!==undefined,hasPlc=pl.lc!==undefined,hasMoney=pl.m&&pl.m.rev;
+ if(!hasLc&&!hasPlc&&!hasMoney&&!yr){el('dashData').hidden=true;el('dashEmpty').hidden=false;return}
+ el('dashData').hidden=false;el('dashEmpty').hidden=true;
+ var h='';
+ if(hasLc){
+  h+='<div class="card"><p class="mut">'+MONTHS[mi]+' · прогноз из LC-файла</p><div class="big '+clsD(lc.total)+'">'+fmtPct(lc.total,true)+'%</div><p class="mut">LC total'+(lc.plan!==undefined?' · против плана '+fmtPct(lc.plan,false)+'% · дельта '+fmtPct(lc.total-lc.plan,true)+' п.п.':'')+'</p></div>';
+  var tiles='',d=lc.dc||{};
+  [['aup','ФОТ АУП'],['cbr','ФОТ ЧБР'],['nu','ФОТ НУ'],['prem','Премии'],['kom','Ком-ции'],['res','Резерв']].forEach(function(c){if(d[c[0]]===undefined)return;
+   tiles+='<div class="tile"><b'+(d[c[0]]>0?' class="redc"':d[c[0]]<0?' class="green"':'')+'>'+fmtPct(d[c[0]],true)+'</b><span class="mut">'+c[1]+' · п.п. к плану</span></div>'});
+  if(lc.itph!==undefined)tiles+='<div class="tile"><b>'+fmtPct(lc.itph,false)+(lc.planItph!==undefined?' / '+fmtPct(lc.planItph,false):'')+'</b><span class="mut">ITPH · прогноз/план</span></div>';
+  if(tiles)h+='<div class="card" style="margin-top:10px"><p class="mut">Компоненты · дельты к плану</p><div class="grid2">'+tiles+'</div></div>';
+  var hh='';
+  if(lc.hhcbr!==undefined)hh+='<div class="tile"><b class="'+clsD(lc.hhcbr-(lc.planHhcbr||0))+'">'+fmtInt(lc.hhcbr)+'</b><span class="mut">ЧЧ ЧБР'+(lc.planHhcbr!==undefined?' · план '+fmtInt(lc.planHhcbr):'')+'</span></div>';
+  if(lc.hhnu!==undefined)hh+='<div class="tile"><b class="'+clsD(lc.hhnu-(lc.planHhnu||0))+'">'+fmtInt(lc.hhnu)+'</b><span class="mut">ЧЧ НУ'+(lc.planHhnu!==undefined?' · план '+fmtInt(lc.planHhnu):'')+'</span></div>';
+  if(hh)h+='<div class="card" style="margin-top:10px"><p class="mut">Часы</p><div class="grid2">'+hh+'</div></div>';
+  if(lc.rev!==undefined&&lc.planRev!==undefined)h+='<div class="card" style="margin-top:10px"><div class="tile"><b>'+fmtPct(lc.rev/lc.planRev*100,false)+'%</b><span class="mut">Выручка · выполнение плана · '+fmtMoney(lc.rev)+' из '+fmtMoney(lc.planRev)+'</span></div></div>';
+ } else if(hasPlc){
+  h+='<div class="card"><p class="mut">'+MONTHS[mi]+' · расчёт из P&L</p><div class="big">'+fmtPct(pl.lc,false)+'%</div><p class="mut">LC · зарплата ресторанов к выручке</p></div>';
+ } else h+='<div class="card center"><p>LC на этот месяц не загружен.</p></div>';
+ if(hasMoney){var mrev=pl.m.rev||{};
+  h+='<div class="card" style="margin-top:10px"><p class="mut">P&L · '+MONTHS[mi]+'</p><div class="grid2">';
+  if(mrev.f!==undefined)h+='<div class="tile"><b>'+fmtMoney(mrev.f)+'</b><span class="mut">Выручка · факт'+(mrev.b!==undefined?' · план '+fmtMoney(mrev.b)+' · '+fmtPct(mrev.b?mrev.f/mrev.b*100:0,false)+'%':'')+'</span></div>';
+  h+='</div></div>'}
+  if(hasLc||hasPlc){var qb='',qdef=['Q1','Q2','Q3','Q4'];
+   qdef.forEach(function(q){var s=qStats(q),v=(s&&s.f!==null)?s.f:null,ver=qVerdict(q);
+    qb+='<div class="tile"><b class="'+(ver==='да'?'green':ver==='нет'?'redc':'')+'">'+ver+'</b><span class="mut">'+q+(v!==null?' · LC '+fmtPct(v,false)+'%':'')+(s&&s.b!==null?' против '+fmtPct(s.b,false)+'%':'')+'</span></div>'});
+   var yv2=yearVerdict(),ys2=yearStats(),yf2=(ys2&&ys2.f!==null)?ys2.f:null;
+   qb+='<div class="tile"><b class="'+(yv2==='да'?'green':yv2==='нет'?'redc':'')+'">'+yv2+'</b><span class="mut">Год'+(yf2!==null?' · LC '+fmtPct(yf2,false)+'%':'')+(ys2&&ys2.b!==null?' против '+fmtPct(ys2.b,false)+'%':'')+'</span></div>';
+   h+='<div class="card" style="margin-top:10px"><p class="mut">Премия · LC не выше бюджета</p><div class="grid2">'+qb+'</div></div>'}
+ if(yr&&yr.d){h+='<div class="card" style="margin-top:10px"><p class="mut">Итого 2026'+(yr.ok?' · суммы сходятся':' · расхождение больше 1,5%')+(yr.src?' · '+yr.src:'')+'</p><div class="grid2">';
+  if(yr.d.rev)h+='<div class="tile"><b>'+fmtMoney(yr.d.rev.f)+'</b><span class="mut">Выручка за год'+(yr.d.rev.b!==undefined?' · план '+fmtMoney(yr.d.rev.b):'')+'</span></div>';
+  var ys=yearStats();if(ys&&ys.f!==null)h+='<div class="tile"><b class="'+(yearVerdict()==='да'?'green':yearVerdict()==='нет'?'redc':'')+'">'+yearVerdict()+'</b><span class="mut">Премия за год'+(ys.b!==null?' · LC '+fmtPct(ys.f,false)+'% против '+fmtPct(ys.b,false)+'%':'')+'</span></div>';
+  h+='</div></div>'}
+ el('dashData').innerHTML=h;
+ renderMonth()}
+function renderMonth(){
+ var r=reports[mi]||{},lc=r.lc||{},pl=r.pl||{},md=el('monthData');
+ var hasLc=lc.total!==undefined,hasPlc=pl.lc!==undefined,money=pl.m&&pl.m.rev;
+ if(!hasLc&&!hasPlc&&!money){md.innerHTML='<p class="mut">За этот месяц загруженного отчёта нет.</p>';return}
+ var h='';
+ if(hasLc){
+  h+='<div class="tile" style="margin-top:8px"><b class="'+clsD(lc.total)+'">'+fmtPct(lc.total,true)+'%</b><span class="mut">LC total · прогноз'+(lc.plan!==undefined?' · план '+fmtPct(lc.plan,false)+'%':'')+(lc.budget!==undefined?' · бюджет '+fmtPct(lc.budget,false)+'%':'')+'</span></div>';
+  var tiles='',d=lc.dc||{};
+  [['aup','ФОТ АУП'],['cbr','ФОТ ЧБР'],['nu','ФОТ НУ'],['prem','Премии'],['kom','Ком-ции'],['res','Резерв']].forEach(function(c){if(d[c[0]]===undefined)return;
+   tiles+='<div class="tile"><b'+(d[c[0]]>0?' class="redc"':d[c[0]]<0?' class="green"':'')+'>'+fmtPct(d[c[0]],true)+'</b><span class="mut">'+c[1]+' · п.п. к плану</span></div>'});
+  if(lc.itph!==undefined)tiles+='<div class="tile"><b>'+fmtPct(lc.itph,false)+(lc.planItph!==undefined?' / '+fmtPct(lc.planItph,false):'')+'</b><span class="mut">ITPH прогноз/план</span></div>';
+  if(tiles)h+='<div class="grid2" style="margin-top:8px">'+tiles+'</div>';
+  if(lc.hhcbr!==undefined||lc.hhnu!==undefined){h+='<div class="grid2" style="margin-top:8px">';
+   if(lc.hhcbr!==undefined)h+='<div class="tile"><b class="'+clsD(lc.hhcbr-(lc.planHhcbr||0))+'">'+fmtInt(lc.hhcbr)+' ч</b><span class="mut">ЧЧ ЧБР'+(lc.planHhcbr!==undefined?' · план '+fmtInt(lc.planHhcbr):'')+'</span></div>';
+   if(lc.hhnu!==undefined)h+='<div class="tile"><b class="'+clsD(lc.hhnu-(lc.planHhnu||0))+'">'+fmtInt(lc.hhnu)+' ч</b><span class="mut">ЧЧ НУ'+(lc.planHhnu!==undefined?' · план '+fmtInt(lc.planHhnu):'')+'</span></div>';
+   h+='</div>'}
+  if(lc.rev!==undefined&&lc.planRev!==undefined)h+='<div class="tile" style="margin-top:8px"><b>'+fmtPct(lc.rev/lc.planRev*100,false)+'%</b><span class="mut">Выручка · выполнение плана · '+fmtMoney(lc.rev)+' из '+fmtMoney(lc.planRev)+'</span></div>';
+ } else if(hasPlc){
+  h+='<div class="tile" style="margin-top:8px"><b>'+fmtPct(pl.lc,false)+'%</b><span class="mut">LC · зарплата к выручке (из P&L)</span></div>'}
+ if(money){var mv=pl.m.rev||{},tt='';
+  if(mv.f!==undefined)tt+='<div class="tile"><b>'+fmtMoney(mv.f)+'</b><span class="mut">Выручка'+(mv.b!==undefined?' · план '+fmtMoney(mv.b)+' · '+fmtPct(mv.b?mv.f/mv.b*100:0,false)+'%':'')+'</span></div>';
+  if(tt)h+='<div class="grid2" style="margin-top:8px">'+tt+'</div>'}
+ h+='<p class="note">Итого 2026'+(reports._year?' · годовой P&L загружен'+(reports._year.ok?' · сходится':' · проверь суммы'):' · годовой P&L не загружен')+'</p>';
+ md.innerHTML=h}
+function lcBudgetOf(i){var r=reports[i]||{},lc=r.lc||{};
+ if(lc.budget!==undefined)return{p:lc.budget};
+ var m=r.pl&&r.pl.m;
+ if(m&&m.sal&&m.sal.b!==undefined&&m.rev&&m.rev.b!==undefined&&m.rev.b)return{sal:Math.abs(m.sal.b),rev:m.rev.b};
+ return null}
+function lcStatsOf(idx){var fv=[],fw=[],bv=[],bw=[],nF=0;
+ idx.forEach(function(i){var r=reports[i]||{},lc=r.lc||{},m=r.pl&&r.pl.m,f=null,w=null;
+  if(lc.total!==undefined){f=lc.total;w=lc.rev!==undefined?Math.abs(lc.rev):(m&&m.rev&&m.rev.f!==undefined?Math.abs(m.rev.f):null)}
+  else if(r.pl&&r.pl.lc!==undefined){f=r.pl.lc;w=m&&m.rev&&m.rev.f!==undefined?Math.abs(m.rev.f):null}
+  if(f!==null){nF++;fv.push(f);fw.push(w||1)}
+  var bb=lcBudgetOf(i);
+  if(bb){if(bb.p!==undefined){bv.push(bb.p);bw.push(1)}else if(bb.rev){bv.push(bb.sal/bb.rev*100);bw.push(bb.rev)}}});
+ var sf=0,wf=0;fv.forEach(function(v,k){sf+=v*fw[k];wf+=fw[k]});
+ var sb=0,wb=0;bv.forEach(function(v,k){sb+=v*bw[k];wb+=bw[k]});
+ return{f:wf?sf/wf:null,b:wb?sb/wb:null,nF:nF}}
+function qStats(q){var idx=QUART_MAP[q]||[];return idx.length?lcStatsOf(idx):null}
+function qVerdict(q){var s=qStats(q);if(!s)return'—';if(s.nF<3)return s.nF?'идёт':'—';if(s.b===null)return'—';return s.f<=s.b?'да':'нет'}
+function yearStats(){return lcStatsOf([0,1,2,3,4,5,6,7,8,9,10,11])}
+function yearVerdict(){var s=yearStats();if(s.nF<12)return s.nF?'идёт':'—';if(s.b===null)return'—';return s.f<=s.b?'да':'нет'}
+var QUART_MAP={Q1:[0,1,2],Q2:[3,4,5],Q3:[6,7,8],Q4:[9,10,11]};
+function quartText(q){
+ var idx=QUART_MAP[q]||[];
+ if(!idx.length)return q+' · нет месяцев';
+ var parts=[],vals=[],wts=[];
+ idx.forEach(function(i){
+  var r=reports[i]||{};
+  var v=(r.lc&&r.lc.total!==undefined)?r.lc.total:((r.pl&&r.pl.lc!==undefined)?r.pl.lc:undefined);
+  var w=(r.pl&&r.pl.m&&r.pl.m.rev&&r.pl.m.rev.f!==undefined)?Math.abs(r.pl.m.rev.f):0;
+  vals.push(v);wts.push(w);
+  parts.push(MONTHS[i].split(' ')[0]+' '+(v!==undefined?fmtPct(v,false)+'%':'— нет отчёта'))});
+ var s=0,sw=0;
+ vals.forEach(function(v,k){if(v!==undefined){s+=v*(wts[k]||1);sw+=(wts[k]||1)}});
+ if(!sw)return q+' · нет загруженных отчётов';
+  var st=qStats(q),tail='';if(st&&st.f!==null){tail=' · Премия: '+qVerdict(q);if(st.b!==null)tail+=' — LC '+fmtPct(st.f,false)+'% против бюджета '+fmtPct(st.b,false)+'%'}
+  return parts.join(' · ')+'. Средневзвешенный LC: '+fmtPct(s/sw,false)+'%'+tail}
+function lastUp(kind){for(var i=11;i>=0;i--){var r=reports[i];if(r&&r.u&&r.u[kind])return r.u[kind]}return null}
+function renderUploadStatus(){
+ if(!el('plMonth'))return;
+ el('plMonth').textContent='все месяцы 2026';el('lcMonth').textContent='месяц из файла';
+ var r=reports[mi]||{},u=r.u||{};
+ el('plStatus').textContent=u.pl?'Последняя загрузка: '+u.pl+' · год 2026 (12 месяцев)':'Файл ещё не загружен';
+ el('lcStatus').textContent=u.lc?'Последняя загрузка: '+u.lc+' · '+(u.lcM||MONTHS[mi]):'Файл ещё не загружен';
+ el('plLast').textContent='Годовой отчёт P&L · последняя: '+(lastUp('pl')||'—');
+ el('lcLast').textContent='Прогноз LC · последняя: '+(lastUp('lc')||'—')}
+
+
+function lcSafe(f,label){try{f()}catch(e){try{LC829_BOOT_ERRS.push(label+': '+String(e&&e.message||e))}catch(_){}}}
+lcSafe(function(){tick();loopTick()},'часы');lcSafe(function(){renderStaff('')},'штат');lcSafe(function(){renderTasks()},'задачи');lcSafe(function(){renderChips('')},'чипы');lcSafe(function(){renderPay()},'расчёт');lcSafe(function(){updMonth()},'месяц');lcSafe(function(){applyState()},'состояние');
+setTimeout(function(){try{var c=document.getElementById('clock');if(c&&c.textContent.indexOf('--')===0){lcSafe(function(){tick();loopTick()},'часы-сторож');lcSafe(function(){renderStaff('')},'штат-сторож');lcSafe(function(){renderTasks()},'задачи-сторож');lcSafe(function(){applyState()},'состояние-сторож')}if(LC829_BOOT_ERRS.length){try{toast('⚠️ Ошибка старта: '+LC829_BOOT_ERRS[0].slice(0,140))}catch(_){}}}catch(e){}},2500);
+if(tasks.length&&tasks[0].rem){setTimeout(function(){if(set.notif)toast('🔔 Пора: прозвонить поставщику кофе')},tasks[0].rem)}
+</script>
+<input type="file" id="pl-file" accept=".xlsx,.csv,.txt" style="display:none">
+<input type="file" id="lc-file" accept=".xlsx,.csv,.txt" style="display:none">
+
+<script>
+el('pl-file').addEventListener('change',function(){readFile(this.files[0],'pl');this.value=''});
+el('lc-file').addEventListener('change',function(){readFile(this.files[0],'lc');this.value=''});
+</script>
+<script>/* ===== Firebase · REST sync: /829/pl — весь P&L, /829/lc — LC-отчёт ===== */
+var FB_URL='https://lc829-40ac0-default-rtdb.europe-west1.firebasedatabase.app';
+function fbSet(st,txt){var d=el('fbDot'),t=el('fbState');if(d)d.style.background=st==='ok'?'#2ecc71':(st==='err'?'#e74c3c':'#8a8a8a');if(t)t.textContent=txt}
+function fbCheck(){fbSet('chk','проверяем связь');fetch(FB_URL+'/.json?shallow=true',{cache:'no-store'}).then(function(r){if(r.ok){fbSet('ok','есть связь')}else{fbSet('err','нет связи · работает встроенная версия')}}).catch(function(){fbSet('err','нет связи · работает встроенная версия')})}
+function fbPull(manual){
+ fetch(FB_URL+'/829/pl.json',{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).catch(function(){return null}).then(function(pl){
+ fetch(FB_URL+'/829/lc.json',{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).catch(function(){return null}).then(function(lc){
+ if(pl===null&&lc===null){fbSet('err','нет связи · работает встроенная версия');if(manual)toast('В облаке пока нет данных');return}
+ fbSet('ok','есть связь');var ch=false,k;
+ if(pl)for(k in pl){if(!reports[k])reports[k]={};if(JSON.stringify(reports[k].pl||null)!==JSON.stringify(pl[k]||null)){reports[k].pl=pl[k];ch=true}}
+ if(lc)for(k in lc){if(!reports[k])reports[k]={};if(JSON.stringify(reports[k].lc||null)!==JSON.stringify(lc[k]||null)){reports[k].lc=lc[k];ch=true}}
+ if(ch){try{save(RK,reports)}catch(e){}try{renderDash()}catch(e){}try{renderUploadStatus()}catch(e){}try{updTips()}catch(e){}}
+ else if(manual)toast('Данные актуальны');
+ })})
+}
+function fbPush(){
+ var pl={},lc={},k;
+ for(k in reports){if(reports[k].pl)pl[k]=reports[k].pl;if(reports[k].lc)lc[k]=reports[k].lc}
+ var b=el('fbPush'),old=b?b.textContent:'';if(b){b.disabled=true;b.textContent='Отправляем…'}
+ function fin(){if(b){b.disabled=false;b.textContent=old}toast('Отправлено в облако')}
+ function err(){if(b){b.disabled=false;b.textContent=old}toast('Не удалось отправить')}
+ fetch(FB_URL+'/829/pl.json',{method:'PUT',body:JSON.stringify(pl)}).then(function(){return fetch(FB_URL+'/829/lc.json',{method:'PUT',body:JSON.stringify(lc)})}).then(fin).catch(err)
+}
+
+/* ===== Синхронизация штата: /829/staff — {ts, list} ===== */
+var staffTs=load('staff_ts')||0;
+var fbStaffTimer=null;
+function fbStaffDirty(){clearTimeout(fbStaffTimer);fbStaffTimer=setTimeout(function(){try{fbPushStaff(true)}catch(e){}},1500)}
+function fbPushStaff(manual){
+ if(!Array.isArray(staff))return;
+ var now=Date.now();
+ var payload={ts:now,list:staff};
+ fetch(FB_URL+'/829/staff.json',{method:'PUT',body:JSON.stringify(payload)}).then(function(){
+  staffTs=now;save('staff_ts',staffTs);
+  if(manual)toast('Штат отправлен в облако');
+ }).catch(function(){if(manual)toast('Не удалось отправить штат')})
+}
+function fbPullStaff(manual){
+ fetch(FB_URL+'/829/staff.json',{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).catch(function(){return null}).then(function(d){
+  if(!d||!d.list||!Array.isArray(d.list))return;
+  if((d.ts||0)<=staffTs){if(manual)toast('Штат актуален');return}
+  staff=d.list;staffTs=d.ts||0;save('staff_v'+DATA_V,staff);save('staff_ts',staffTs);
+  try{renderStaff('')}catch(e){}try{renderChips('')}catch(e){}try{renderPay()}catch(e){}
+  if(manual)toast('Штат загружен из облака');
+ })
+}
+try{fbCheck()}catch(e){}
+try{fbPull(false)}catch(e){}
+try{fbPullStaff(false)}catch(e){}
+addEventListener('online',function(){
+/* ===== Синхронизация штата: /829/staff — {ts, list} ===== */
+var staffTs=load('staff_ts')||0;
+var fbStaffTimer=null;
+function fbStaffDirty(){clearTimeout(fbStaffTimer);fbStaffTimer=setTimeout(function(){try{fbPushStaff(true)}catch(e){}},1500)}
+function fbPushStaff(manual){
+ if(!Array.isArray(staff))return;
+ var now=Date.now();
+ var payload={ts:now,list:staff};
+ fetch(FB_URL+'/829/staff.json',{method:'PUT',body:JSON.stringify(payload)}).then(function(){
+  staffTs=now;save('staff_ts',staffTs);
+  if(manual)toast('Штат отправлен в облако');
+ }).catch(function(){if(manual)toast('Не удалось отправить штат')})
+}
+function fbPullStaff(manual){
+ fetch(FB_URL+'/829/staff.json',{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).catch(function(){return null}).then(function(d){
+  if(!d||!d.list||!Array.isArray(d.list))return;
+  if((d.ts||0)<=staffTs){if(manual)toast('Штат актуален');return}
+  staff=d.list;staffTs=d.ts||0;save('staff_v'+DATA_V,staff);save('staff_ts',staffTs);
+  try{renderStaff('')}catch(e){}try{renderChips('')}catch(e){}try{renderPay()}catch(e){}
+  if(manual)toast('Штат загружен из облака');
+ })
+}
+try{fbCheck()}catch(e){}try{fbPull(false)}catch(e){}});
+(function(){var a=el('fbPull');if(a)a.addEventListener('click',function(){fbPull(true);fbPullStaff(true)});var b=el('fbPush');if(b)b.addEventListener('click',fbPush)})();</script></body>
+</html>
+
+<script>
+if('serviceWorker' in navigator){addEventListener('load',function(){try{navigator.serviceWorker.register('./sw.js').catch(function(){})}catch(e){}})}
+
+try{document.getElementById('jsfail').style.display='none'}catch(e){}
+</script>
